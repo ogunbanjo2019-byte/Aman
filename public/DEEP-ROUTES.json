@@ -1,0 +1,30 @@
+{
+  "source_scope": "https://www.aman.com/resorts/amanpulo/",
+  "recursive_prefix": "/resorts/amanpulo/",
+  "direct_addition": "/resorts/experiences/cruising-experiences-amanpulo/",
+  "discovered_html_routes": 46,
+  "added_new_routes": [
+    "/resorts/amanpulo/accommodation/casitas/beach-casita/",
+    "/resorts/amanpulo/accommodation/casitas/beach-pool-casita/",
+    "/resorts/amanpulo/accommodation/casitas/deluxe-hillside-casita/",
+    "/resorts/amanpulo/accommodation/casitas/grand-beach-pool-casita/",
+    "/resorts/amanpulo/accommodation/casitas/hillside-casita/",
+    "/resorts/amanpulo/accommodation/casitas/treetop-casita/",
+    "/resorts/amanpulo/accommodation/casitas/treetop-pool-casita/",
+    "/resorts/amanpulo/accommodation/villa/four-bedroom-lagoon-villa/",
+    "/resorts/amanpulo/accommodation/villa/four-bedroom-palawan-villa/",
+    "/resorts/amanpulo/accommodation/villa/three-bedroom-villa/",
+    "/resorts/amanpulo/accommodation/villas/one-bedroom-villa/",
+    "/resorts/amanpulo/accommodation/villas/two-bedroom-villa/",
+    "/resorts/amanpulo/dining/private-dining/",
+    "/resorts/amanpulo/exclusives/advance-reservation/",
+    "/resorts/amanpulo/exclusives/flights-on-us/",
+    "/resorts/amanpulo/exclusives/romance-amanpulo/",
+    "/resorts/amanpulo/exclusives/two-worlds-one-journey/",
+    "/resorts/amanpulo/exclusives/ultimate-discovery/",
+    "/resorts/amanpulo/exclusives/villa-escape/",
+    "/resorts/amanpulo/exclusives/wellness-escape/",
+    "/resorts/amanpulo/policy/"
+  ],
+  "fetch_failures": []
+}

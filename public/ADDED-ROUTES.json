@@ -1,0 +1,10 @@
+{
+  "source_page": "https://www.aman.com/resorts/amanpulo",
+  "preserved_original_routes": 24,
+  "added_routes": [
+    "/resorts/amanpulo/gallery/amanpulo-celebrations-events/",
+    "/resorts/experiences/cruising-experiences-amanpulo/"
+  ],
+  "failed_routes": [],
+  "scope_note": "Only missing HTML pages directly linked by the live Amanpulo overview were added. No original route was removed or overwritten."
+}

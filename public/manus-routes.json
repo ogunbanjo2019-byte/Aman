@@ -1,0 +1,192 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "title": "Amanpulo"
+    },
+    {
+      "path": "/resorts/amanpulo/accommodation/casitas/beach-casita/",
+      "title": "Beach Casita"
+    },
+    {
+      "path": "/resorts/amanpulo/accommodation/casitas/beach-pool-casita/",
+      "title": "Beach Pool Casita"
+    },
+    {
+      "path": "/resorts/amanpulo/accommodation/casitas/deluxe-hillside-casita/",
+      "title": "Deluxe Hillside Casita"
+    },
+    {
+      "path": "/resorts/amanpulo/accommodation/casitas/grand-beach-pool-casita/",
+      "title": "Grand Beach Pool Casita"
+    },
+    {
+      "path": "/resorts/amanpulo/accommodation/casitas/hillside-casita/",
+      "title": "Hillside Casita"
+    },
+    {
+      "path": "/resorts/amanpulo/accommodation/casitas/",
+      "title": "Casitas"
+    },
+    {
+      "path": "/resorts/amanpulo/accommodation/casitas/treetop-casita/",
+      "title": "Treetop Casita"
+    },
+    {
+      "path": "/resorts/amanpulo/accommodation/casitas/treetop-pool-casita/",
+      "title": "Treetop Pool Casita"
+    },
+    {
+      "path": "/resorts/amanpulo/accommodation/",
+      "title": "Accommodation"
+    },
+    {
+      "path": "/resorts/amanpulo/accommodation/villa/four-bedroom-lagoon-villa/",
+      "title": "Four Bedroom Lagoon Villa"
+    },
+    {
+      "path": "/resorts/amanpulo/accommodation/villa/four-bedroom-palawan-villa/",
+      "title": "Four Bedroom Palawan Villa"
+    },
+    {
+      "path": "/resorts/amanpulo/accommodation/villa/three-bedroom-villa/",
+      "title": "Three Bedroom Villa"
+    },
+    {
+      "path": "/resorts/amanpulo/accommodation/villas/",
+      "title": "Villas"
+    },
+    {
+      "path": "/resorts/amanpulo/accommodation/villas/one-bedroom-villa/",
+      "title": "One Bedroom Villa"
+    },
+    {
+      "path": "/resorts/amanpulo/accommodation/villas/two-bedroom-villa/",
+      "title": "Two Bedroom Villa"
+    },
+    {
+      "path": "/resorts/amanpulo/celebrations/",
+      "title": "Celebrations"
+    },
+    {
+      "path": "/resorts/amanpulo/celebrations/weddings/",
+      "title": "Weddings"
+    },
+    {
+      "path": "/resorts/amanpulo/contact-us/",
+      "title": "Contact Us"
+    },
+    {
+      "path": "/resorts/amanpulo/dining/beach-club/",
+      "title": "Beach Club"
+    },
+    {
+      "path": "/resorts/amanpulo/dining/clubhouse-restaurant/",
+      "title": "Clubhouse Restaurant"
+    },
+    {
+      "path": "/resorts/amanpulo/dining/destination-dining/",
+      "title": "Destination Dining"
+    },
+    {
+      "path": "/resorts/amanpulo/dining/",
+      "title": "Dining"
+    },
+    {
+      "path": "/resorts/amanpulo/dining/lagoon-club/",
+      "title": "Lagoon Club"
+    },
+    {
+      "path": "/resorts/amanpulo/dining/picnic-grove/",
+      "title": "Picnic Grove"
+    },
+    {
+      "path": "/resorts/amanpulo/dining/private-dining/",
+      "title": "Private Dining"
+    },
+    {
+      "path": "/resorts/amanpulo/exclusives/advance-reservation/",
+      "title": "Advance Reservation"
+    },
+    {
+      "path": "/resorts/amanpulo/exclusives/extend-your-stay/",
+      "title": "Extend Your Stay"
+    },
+    {
+      "path": "/resorts/amanpulo/exclusives/flights-on-us/",
+      "title": "Flights On Us"
+    },
+    {
+      "path": "/resorts/amanpulo/exclusives/",
+      "title": "Exclusives"
+    },
+    {
+      "path": "/resorts/amanpulo/exclusives/romance-amanpulo/",
+      "title": "Romance Amanpulo"
+    },
+    {
+      "path": "/resorts/amanpulo/exclusives/two-worlds-one-journey/",
+      "title": "Two Worlds One Journey"
+    },
+    {
+      "path": "/resorts/amanpulo/exclusives/ultimate-discovery/",
+      "title": "Ultimate Discovery"
+    },
+    {
+      "path": "/resorts/amanpulo/exclusives/villa-escape/",
+      "title": "Villa Escape"
+    },
+    {
+      "path": "/resorts/amanpulo/exclusives/wellness-escape/",
+      "title": "Wellness Escape"
+    },
+    {
+      "path": "/resorts/amanpulo/experiences/",
+      "title": "Experiences"
+    },
+    {
+      "path": "/resorts/amanpulo/experiences/kite-surf-centre/",
+      "title": "Kite Surf Centre"
+    },
+    {
+      "path": "/resorts/amanpulo/experiences/scuba-diving-amanpulo/",
+      "title": "Scuba Diving Amanpulo"
+    },
+    {
+      "path": "/resorts/amanpulo/experiences/whats-on/",
+      "title": "Whats On"
+    },
+    {
+      "path": "/resorts/amanpulo/festive/",
+      "title": "Festive"
+    },
+    {
+      "path": "/resorts/amanpulo/gallery/amanpulo-celebrations-events/",
+      "title": "Amanpulo Celebrations Events"
+    },
+    {
+      "path": "/resorts/amanpulo/gallery/",
+      "title": "Gallery"
+    },
+    {
+      "path": "/resorts/amanpulo/getting-here-amanpulo/",
+      "title": "Getting Here Amanpulo"
+    },
+    {
+      "path": "/resorts/amanpulo/",
+      "title": "Amanpulo"
+    },
+    {
+      "path": "/resorts/amanpulo/policy/",
+      "title": "Policy"
+    },
+    {
+      "path": "/resorts/amanpulo/wellness/",
+      "title": "Wellness"
+    },
+    {
+      "path": "/resorts/experiences/cruising-experiences-amanpulo/",
+      "title": "Cruising Experiences Amanpulo"
+    }
+  ]
+}
