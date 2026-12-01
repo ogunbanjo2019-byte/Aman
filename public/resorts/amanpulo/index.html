@@ -2720,48 +2720,103 @@ Philippines</div>
 
   const styles = document.createElement('style');
   styles.textContent = `
-    .aman-api-status{margin:16px 0;padding:12px 14px;border:1px solid currentColor;font-size:13px;line-height:1.4}
-    .aman-api-booking-modal{position:fixed;inset:0;z-index:10000;display:none;background:rgba(0,0,0,.45);align-items:flex-start;justify-content:flex-end}
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap');
+    .aman-api-booking-modal{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(16,35,47,.62);box-sizing:border-box}
     .aman-api-booking-modal.is-open{display:flex}
-    .aman-api-booking-panel{width:min(1180px,100%);height:min(94vh,920px);overflow:auto;background:#f3eee7;color:#161616;padding:30px 28px;box-shadow:-8px 0 30px rgba(0,0,0,.18);box-sizing:border-box}
-    .aman-api-booking-panel h2{margin:0 0 24px;font:300 30px/1.1 Georgia,serif}
-    .aman-api-results-summary{margin:12px 0 18px;color:#756e64;font-size:13px}
-    .aman-api-results-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-    .aman-api-room-card{display:grid;grid-template-columns:minmax(110px,42%) 1fr;gap:16px;align-items:center;min-height:220px;padding:14px;background:#fff;border:1px solid #e6e0d7;box-sizing:border-box}
-    .aman-api-room-card__media{position:relative;min-width:0}
-    .aman-api-room-card__media img{display:block;width:100%;height:180px;object-fit:cover;background:#eee}
-    .aman-api-discount-badge{position:absolute;left:8px;top:8px;padding:6px 8px;background:#9e5148;color:#fff;font-size:10px;font-weight:700;letter-spacing:.05em}
-    .aman-api-room-card__body{min-width:0}
-    .aman-api-room-card__eyebrow{margin:0 0 7px;color:#897a61;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
-    .aman-api-room-card__body h3{margin:0 0 8px;font:400 21px/1.15 Georgia,serif}
-    .aman-api-room-card__description{margin:0 0 10px;color:#77716a;font-size:12px;line-height:1.55}
-    .aman-api-room-card__availability{margin:0 0 10px;color:#77716a;font-size:11px}
-    .aman-api-room-card__rate{padding-top:9px;border-top:1px solid #eee9e2;font-size:12px}
-    .aman-api-room-card__rate s{color:#878078}
-    .aman-api-room-card__rate strong{display:block;margin-top:3px;color:#272522;font-size:15px}
-    .aman-api-room-card__cta{margin-top:10px;padding:11px 15px;border:0;background:#a77e4f;color:#fff;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;cursor:pointer}
-    .aman-api-room-card__cta:hover{background:#88633c}
-    .aman-api-payment-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
-    .aman-api-payment-choice{min-height:76px;padding:16px;text-align:left;border:1px solid #cfc8bd;background:#fff;color:#222;cursor:pointer}
-    .aman-api-payment-choice:hover,.aman-api-payment-choice:focus{border-color:#a77e4f;outline:2px solid #a77e4f}
-    .aman-api-payment-choice strong,.aman-api-payment-choice span{display:block}
-    .aman-api-payment-choice strong{font-size:12px;letter-spacing:.08em}
-    .aman-api-payment-choice span{margin-top:5px;color:#77716a;font-size:12px}
-    @media(max-width:600px){.aman-api-payment-choices{grid-template-columns:1fr}}
-    @media(max-width:900px){.aman-api-results-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:600px){.aman-api-booking-modal{justify-content:center}.aman-api-booking-panel{width:100%;height:100dvh;max-height:100dvh;padding:24px 16px}.aman-api-results-grid{grid-template-columns:1fr}.aman-api-room-card{grid-template-columns:120px 1fr;gap:12px;padding:11px}.aman-api-room-card__media img{height:155px}.aman-api-room-card__body h3{font-size:18px}.aman-api-room-card__cta{width:100%;padding:10px 6px;font-size:9px}}
-
-    .aman-api-booking-panel label{display:block;margin:14px 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-    .aman-api-booking-panel input,.aman-api-booking-panel select{width:100%;box-sizing:border-box;padding:11px;border:1px solid #777;background:#fff;font:inherit}
+    .aman-api-booking-panel{position:relative;width:min(1240px,100%);height:min(94vh,940px);overflow:auto;background:#f7f4ec;color:#102632;padding:clamp(20px,3vw,40px);box-shadow:0 24px 70px rgba(16,35,47,.3);box-sizing:border-box;font:13px/1.65 Manrope,Arial,sans-serif}
+    .aman-api-booking-panel *{box-sizing:border-box}
+    .aman-api-booking-panel h2,.aman-api-booking-panel h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.08;color:#102632}
+    .aman-api-booking-header{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:22px}
+    .aman-api-booking-header h2{margin:6px 0;font-size:clamp(34px,4vw,44px)}
+    .aman-api-booking-header p{margin:0;color:#777d79;font-size:12px}
+    .aman-api-booking-eyebrow{color:#c9a568;font-size:9px;font-weight:700;letter-spacing:.26em;text-transform:uppercase}
+    .aman-api-modal-close{width:40px;height:40px;border:1px solid #e9e5de;background:#fff;color:#102632;font-size:22px;cursor:pointer}
+    .aman-api-progress{display:flex;gap:0;margin:0 0 24px;padding:0;border-bottom:1px solid #e9e5de;list-style:none}
+    .aman-api-progress li{flex:1;position:relative;padding:0 12px 13px 34px;color:#858984;font-size:10px}
+    .aman-api-progress li::before{position:absolute;left:0;top:-4px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#eeeae3;color:#858984;font-size:10px;content:attr(data-number)}
+    .aman-api-progress li.is-current{color:#a77b4a;font-weight:700}
+    .aman-api-progress li.is-current::before,.aman-api-progress li.is-done::before{background:#a77b4a;color:#fff}
+    .aman-api-booking-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.9fr);gap:clamp(20px,4vw,54px);align-items:start}
+    .aman-api-booking-main{min-width:0}
+    .aman-api-booking-card,.aman-api-stay-card{padding:clamp(20px,3vw,34px);background:#fff;border:1px solid #ece8e0}
+    .aman-api-booking-card h3{margin:7px 0 8px;font-size:32px}
+    .aman-api-booking-card p{color:#777d79}
+    .aman-api-stay-card{position:sticky;top:12px}
+    .aman-api-stay-card h3{margin:7px 0 20px;font-size:30px}
+    .aman-api-stay-row{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid #efede8}
+    .aman-api-stay-number{width:27px;height:27px;display:grid;place-items:center;border:1px solid #e3d6c4;border-radius:50%;color:#a77b4a;font-size:10px}
+    .aman-api-stay-row strong{display:block;margin-bottom:3px;font-size:11px}
+    .aman-api-stay-row span{display:block;color:#777d79;font-size:11px;overflow-wrap:anywhere}
+    .aman-api-stay-note{margin-top:18px;padding:14px;background:#f8f5ef;color:#727975;font-size:10px;line-height:1.65}
+    .aman-api-booking-panel label{display:block;margin:14px 0 6px;color:#263437;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+    .aman-api-booking-panel input,.aman-api-booking-panel select{display:block;width:100%;min-height:44px;padding:10px 12px;border:1px solid #dfddd7;border-radius:0;background:#fff;color:#263437;font:13px Manrope,Arial,sans-serif}
+    .aman-api-booking-panel input:focus,.aman-api-booking-panel select:focus{outline:2px solid #a77b4a;outline-offset:1px}
+    .aman-api-date-grid,.aman-api-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px}
+    .aman-api-text-action{margin:0 0 12px;padding:0;border:0;background:transparent;color:#a77b4a;font:600 10px Manrope,Arial,sans-serif;cursor:pointer}
+    .aman-api-review-lines{margin:18px 0 12px;border-top:1px solid #e9e5de}
+    .aman-api-review-row{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid #eeece8;font-size:11px}
+    .aman-api-review-row span{color:#777d79}.aman-api-review-row strong{text-align:right;overflow-wrap:anywhere}
+    .aman-api-review-total{padding-top:15px;font-size:14px}.aman-api-review-total strong,.aman-api-review-total span{color:#145360;font-weight:700}
+    .aman-api-review-note{color:#777d79;font-size:10px;line-height:1.6}
     .aman-api-booking-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-    .aman-api-booking-actions button{padding:11px 16px;border:1px solid #161616;background:#161616;color:#fff;cursor:pointer}
-    .aman-api-booking-actions .aman-api-close{background:transparent;color:#161616}
-    .aman-api-room{display:block;width:100%;margin:12px 0;padding:14px;text-align:left;border:1px solid #777;background:#fff;color:#161616;cursor:pointer}
-    .aman-api-room img{display:block;width:100%;height:220px;object-fit:cover;margin:0 0 12px;background:#eee}
-    .aman-api-room strong{display:block;margin-bottom:4px;font-size:15px}
-    .aman-api-room span{font-size:12px}
+    .aman-api-booking-actions button,.aman-api-room-card__cta{min-height:43px;padding:0 18px;border:1px solid #a77b4a;background:#a77b4a;color:#fff;cursor:pointer;font:700 9px Manrope,Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+    .aman-api-booking-actions button:hover,.aman-api-room-card__cta:hover{background:#89623d}
+    .aman-api-booking-actions .aman-api-secondary{border:1px solid #145360;background:#fff;color:#145360}
+    .aman-api-booking-actions .aman-api-close{border:1px solid #dfddd7;background:#fff;color:#102632}
+    .aman-api-results-summary{margin:4px 0 20px;color:#777d79;font-size:11px}
+    .aman-api-results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .aman-api-room-card{display:grid;grid-template-columns:minmax(105px,38%) 1fr;gap:14px;align-items:center;min-height:190px;padding:13px;background:#fff;border:1px solid #ece8e0}
+    .aman-api-room-card__media{position:relative;min-width:0}
+    .aman-api-room-card__media img{display:block;width:100%;height:165px;object-fit:cover;background:#eee}
+    .aman-api-discount-badge{position:absolute;left:7px;top:7px;padding:5px 7px;background:#9e5148;color:#fff;font-size:9px;font-weight:700;letter-spacing:.08em}
+    .aman-api-room-card__eyebrow{margin:0 0 5px;color:#a77b4a;font-size:8px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+    .aman-api-room-card__body h3{margin:0 0 7px;font-size:23px}
+    .aman-api-room-card__description,.aman-api-room-card__availability{margin:0 0 7px;color:#777d79;font-size:10px;line-height:1.5}
+    .aman-api-room-card__rate{padding-top:7px;border-top:1px solid #eee9e2;font-size:10px}
+    .aman-api-room-card__rate s{color:#878078}
+    .aman-api-room-card__rate strong{display:block;margin-top:3px;color:#145360;font-size:13px}
+    .aman-api-room-card__cta{width:100%;margin-top:9px;padding:0 7px;font-size:8px}
+    .aman-api-status{margin:16px 0;padding:14px 16px;border:1px solid #e9e5de;background:#f8f5ef;color:#436b4d;font-size:12px;line-height:1.65}
+    .aman-api-status p{margin:0 0 8px}.aman-api-status p:last-child{margin-bottom:0}
+    .aman-api-payment-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+    .aman-api-payment-choice{min-height:88px;padding:16px;text-align:left;border:1px solid #e9e5de;background:#fff;color:#102632;cursor:pointer}
+    .aman-api-payment-choice:hover,.aman-api-payment-choice:focus{border-color:#a77b4a;outline:2px solid #a77b4a}
+    .aman-api-payment-choice strong,.aman-api-payment-choice span{display:block}
+    .aman-api-payment-choice strong{font-size:10px;letter-spacing:.13em}
+    .aman-api-payment-choice span{margin-top:6px;color:#777d79;font-size:11px}
+    .aman-api-bank-details{margin:18px 0;padding:17px 19px;background:#fff;border:1px solid #ece8e0}
+    .aman-api-bank-details p{margin:0;padding:9px 0;border-bottom:1px solid #efede8;color:#777d79;font-size:11px}
+    .aman-api-bank-details p:last-child{border-bottom:0}.aman-api-bank-details strong{color:#263437}
+    .aman-api-booking-modal [hidden]{display:none!important}
+    @media(max-width:900px){.aman-api-booking-layout{grid-template-columns:1fr}.aman-api-stay-card{position:static;order:-1}.aman-api-results-grid{grid-template-columns:1fr}}
+    @media(max-width:600px){.aman-api-booking-modal{padding:0}.aman-api-booking-panel{width:100%;height:100dvh;max-height:100dvh;padding:20px 15px}.aman-api-progress li{padding-left:28px;font-size:8px}.aman-api-progress li::before{width:21px;height:21px}.aman-api-booking-layout{gap:14px}.aman-api-booking-card,.aman-api-stay-card{padding:19px 16px}.aman-api-date-grid,.aman-api-form-grid{grid-template-columns:1fr}.aman-api-room-card{grid-template-columns:105px 1fr;gap:11px;padding:10px}.aman-api-room-card__media img{height:145px}.aman-api-room-card__body h3{font-size:20px}.aman-api-payment-choices{grid-template-columns:1fr}.aman-api-booking-actions button{flex:1 1 100%}.aman-api-review-row{display:grid;gap:4px}.aman-api-review-row strong{text-align:left}}
   `;
   document.head.appendChild(styles);
+
+  function setBookingStage(modal, activeStep) {
+    modal.querySelectorAll('.aman-api-progress li').forEach((item, index) => {
+      const step = index + 1;
+      item.classList.toggle('is-current', step === activeStep);
+      item.classList.toggle('is-done', step < activeStep);
+      if (step === activeStep) item.setAttribute('aria-current', 'step'); else item.removeAttribute('aria-current');
+    });
+  }
+
+  function updateStaySummary(modal, room = null, reservationId = '') {
+    const form = modal.querySelector('.aman-api-booking-form');
+    const guestCount = Number(form.elements.namedItem('guests').value || 2);
+    const values = {
+      room: room?.name || 'Choose a room',
+      dates: room ? `${room.checkIn} – ${room.checkOut}` : `${form.elements.namedItem('checkIn').value || 'Select a date'} / ${form.elements.namedItem('checkOut').value || 'Select a date'}`,
+      guests: room ? `${room.guests} guest${room.guests === 1 ? '' : 's'}` : `${guestCount} guest${guestCount === 1 ? '' : 's'}`,
+      rate: room?.nightlyFrom == null ? 'To be confirmed by the resort' : `${room.currency || ''} ${(Number(room.nightlyFrom) * 0.5).toLocaleString()} / night · 50% offer`,
+      reference: reservationId || 'Created after confirmation'
+    };
+    Object.entries(values).forEach(([key, value]) => {
+      const node = modal.querySelector(`[data-stay="${key}"]`);
+      if (node) node.textContent = value;
+    });
+  }
 
   function statusAfter(target, text, error = false) {
     let node = target.nextElementSibling;
@@ -2825,9 +2880,15 @@ Philippines</div>
     if (modal) return modal;
     modal = document.createElement('div');
     modal.className = 'aman-api-booking-modal';
-    modal.innerHTML = `<section class="aman-api-booking-panel" role="dialog" aria-modal="true" aria-labelledby="aman-api-booking-title"><h2 id="aman-api-booking-title">Book your stay</h2><form class="aman-api-booking-form" novalidate><label>Check-in<input name="checkIn" type="date"></label><label>Check-out<input name="checkOut" type="date"></label><label>Guests<input name="guests" type="number" min="1" max="30" value="2"></label><div class="aman-api-booking-actions"><button type="submit">Check availability</button><button type="button" class="aman-api-close">Close</button></div></form><div class="aman-api-booking-results" aria-live="polite"></div></section>`;
+    const guestOptions = Array.from({ length: 30 }, (_, index) => `<option value="${index + 1}"${index === 1 ? ' selected' : ''}>${index + 1} guest${index ? 's' : ''}</option>`).join('');
+    modal.innerHTML = `<section class="aman-api-booking-panel" role="dialog" aria-modal="true" aria-labelledby="aman-api-booking-title">
+      <header class="aman-api-booking-header"><div><div class="aman-api-booking-eyebrow">Reservations</div><h2 id="aman-api-booking-title">Book Your Stay</h2><p>Choose your dates and room. The resort will confirm availability after reviewing your request.</p></div><button type="button" class="aman-api-modal-close" aria-label="Close booking">×</button></header>
+      <ol class="aman-api-progress" aria-label="Booking steps"><li class="is-current" data-number="1">Select dates</li><li data-number="2">Choose room</li><li data-number="3">Guest details</li><li data-number="4">Review</li><li data-number="5">Payment</li></ol>
+      <div class="aman-api-booking-layout"><div class="aman-api-booking-main"><section class="aman-api-booking-card"><div class="aman-api-booking-eyebrow">Your stay</div><h3>Select Your Dates</h3><p>Choose your check-in and check-out dates. Availability will be confirmed by the resort.</p><form class="aman-api-booking-form" novalidate><div class="aman-api-date-grid"><label>Check-in date<input name="checkIn" type="date" required></label><label>Check-out date<input name="checkOut" type="date" required></label></div><label>Number of guests<select name="guests">${guestOptions}</select></label><div class="aman-api-booking-actions"><button type="submit">Choose your room →</button><button type="button" class="aman-api-close">Close</button></div></form></section><div class="aman-api-booking-results" aria-live="polite"></div></div>
+      <aside class="aman-api-stay-card" aria-label="Your stay summary"><div class="aman-api-booking-eyebrow">Reservation</div><h3>Your Stay</h3><div class="aman-api-stay-row"><span class="aman-api-stay-number">R</span><div><strong>Request reference</strong><span data-stay="reference">Created after confirmation</span></div></div><div class="aman-api-stay-row"><span class="aman-api-stay-number">1</span><div><strong>Room</strong><span data-stay="room">Choose a room</span></div></div><div class="aman-api-stay-row"><span class="aman-api-stay-number">2</span><div><strong>Check-in / Check-out</strong><span data-stay="dates">Select a date / Select a date</span></div></div><div class="aman-api-stay-row"><span class="aman-api-stay-number">3</span><div><strong>Guests</strong><span data-stay="guests">2 guests</span></div></div><div class="aman-api-stay-row"><span class="aman-api-stay-number">4</span><div><strong>Rate per night</strong><span data-stay="rate">To be confirmed by the resort</span></div></div><div class="aman-api-stay-note">Your reservation request is not confirmed until the resort reviews availability and contacts you.</div></aside></div>
+    </section>`;
     document.body.appendChild(modal);
-    modal.addEventListener('click', (event) => { if (event.target === modal || event.target.closest('.aman-api-close')) modal.classList.remove('is-open'); });
+    modal.addEventListener('click', (event) => { if (event.target === modal || event.target.closest('.aman-api-close,.aman-api-modal-close')) modal.classList.remove('is-open'); });
     modal.querySelector('form').addEventListener('submit', async (event) => {
       event.preventDefault();
       const form = event.currentTarget; const results = modal.querySelector('.aman-api-booking-results');
@@ -2865,15 +2926,30 @@ Philippines</div>
           ? exactFit
           : catalogRooms.filter((room) => Number(room.maxGuests) >= guests)
               .sort((a, b) => Number(a.maxGuests) - Number(b.maxGuests));
-        if (!suitableRooms.length) { results.textContent = `No rooms are listed for ${guests} guest${guests === 1 ? '' : 's'}. Please try another guest count or contact the resort.`; return; }
+        if (!suitableRooms.length) {
+          const message = document.createElement('p'); message.textContent = `No rooms are listed for ${guests} guest${guests === 1 ? '' : 's'}. Please try another guest count or contact the resort.`;
+          const change = document.createElement('button'); change.type = 'button'; change.className = 'aman-api-text-action'; change.textContent = '‹ Change dates or guests';
+          change.addEventListener('click', () => { modal.querySelector('.aman-api-booking-card').hidden = false; results.replaceChildren(); setBookingStage(modal, 1); updateStaySummary(modal); });
+          results.append(message, change); return;
+        }
+        modal.querySelector('.aman-api-booking-card').hidden = true;
+        setBookingStage(modal, 2);
+        updateStaySummary(modal);
         const nights = Math.max(1, Math.round((new Date(checkOut) - new Date(checkIn)) / 86400000));
         const summary = document.createElement('p');
         summary.className = 'aman-api-results-summary';
         summary.textContent = `${checkIn} – ${checkOut} · ${nights} night${nights === 1 ? '' : 's'} · ${form.elements.namedItem('guests').value} guest${Number(form.elements.namedItem('guests').value) === 1 ? '' : 's'}`;
         results.appendChild(summary);
 
+        const changeDates = document.createElement('button');
+        changeDates.type = 'button'; changeDates.className = 'aman-api-text-action'; changeDates.textContent = '‹ Change dates';
+        changeDates.addEventListener('click', () => {
+          modal.querySelector('.aman-api-booking-card').hidden = false;
+          results.replaceChildren(); setBookingStage(modal, 1); updateStaySummary(modal);
+        });
+        results.appendChild(changeDates);
         const heading = document.createElement('h2');
-        heading.textContent = 'Available stays';
+        heading.textContent = 'Choose Your Room';
         results.appendChild(heading);
 
         const grid = document.createElement('div');
@@ -2945,8 +3021,8 @@ Philippines</div>
           const reserve = document.createElement('button');
           reserve.type = 'button';
           reserve.className = 'aman-api-room-card__cta';
-          reserve.textContent = 'Reserve this room';
-          reserve.addEventListener('click', () => showGuestHold(modal, {
+          reserve.textContent = 'Check availability';
+          reserve.addEventListener('click', () => showRoomAvailability(modal, {
             ...room,
             checkIn,
             checkOut,
@@ -2962,59 +3038,102 @@ Philippines</div>
     return modal;
   }
 
+  function showRoomAvailability(modal, room) {
+    const results = modal.querySelector('.aman-api-booking-results'); results.replaceChildren();
+    setBookingStage(modal, 2); updateStaySummary(modal, room);
+    const panel = document.createElement('section'); panel.className = 'aman-api-booking-card';
+    const eyebrow = document.createElement('div'); eyebrow.className = 'aman-api-booking-eyebrow'; eyebrow.textContent = 'Availability check';
+    const title = document.createElement('h3'); title.textContent = 'Check Your Stay';
+    const note = document.createElement('p'); note.textContent = 'Confirm availability for your selected room and dates before entering guest details.';
+    const dates = document.createElement('p'); dates.className = 'aman-api-results-summary'; dates.textContent = `${room.checkIn} – ${room.checkOut} · ${room.guests} guest${room.guests === 1 ? '' : 's'} · ${room.name}`;
+    const actions = document.createElement('div'); actions.className = 'aman-api-booking-actions';
+    const check = document.createElement('button'); check.type = 'button'; check.textContent = 'Check availability';
+    const change = document.createElement('button'); change.type = 'button'; change.className = 'aman-api-secondary'; change.textContent = 'Change dates';
+    const status = document.createElement('div'); status.className = 'aman-api-status'; status.setAttribute('role', 'status');
+    change.addEventListener('click', () => {
+      modal.querySelector('.aman-api-booking-card').hidden = false;
+      results.replaceChildren(); setBookingStage(modal, 1); updateStaySummary(modal);
+    });
+    check.addEventListener('click', async () => {
+      check.disabled = true; status.textContent = 'Checking the resort inventory…';
+      try {
+        const query = new URLSearchParams({ checkIn: room.checkIn, checkOut: room.checkOut, guests: String(room.guests) });
+        const response = await api(`/api/booking/availability?${query}`); const data = await response.json();
+        if (!response.ok) {
+          const fieldMessages = Object.values(data.details?.fieldErrors || {}).flat().filter(Boolean);
+          throw new Error(fieldMessages.join(' ') || data.error || 'Availability could not be confirmed.');
+        }
+        const available = (Array.isArray(data.rooms) ? data.rooms : []).some((item) => item.roomTypeId === room.roomTypeId && Number(item.availableUnits ?? 1) > 0);
+        if (!available) throw new Error(`${room.name} is no longer listed as available for these dates. Please change your dates or select another room.`);
+        status.textContent = 'Your selected dates are currently available for booking. Please enter your guest details to continue.';
+        showGuestHold(modal, room);
+      } catch (error) { status.textContent = error.message || 'Availability could not be confirmed.'; check.disabled = false; }
+    });
+    actions.append(check, change); panel.append(eyebrow, title, note, dates, actions, status); results.appendChild(panel);
+  }
+
   function showGuestHold(modal, room, savedGuest = {}) {
     const results = modal.querySelector('.aman-api-booking-results'); results.replaceChildren();
-    const title = document.createElement('h2'); title.textContent = `Guest details — ${room.name}`; results.appendChild(title);
+    setBookingStage(modal, 3); updateStaySummary(modal, room);
+    const panel = document.createElement('section'); panel.className = 'aman-api-booking-card';
+    const eyebrow = document.createElement('div'); eyebrow.className = 'aman-api-booking-eyebrow'; eyebrow.textContent = 'Guest details';
+    const title = document.createElement('h3'); title.textContent = 'Reserve Your Stay';
+    const intro = document.createElement('p'); intro.textContent = 'Your selected dates are currently available. Enter the lead guest details to send your reservation request.';
     const form = document.createElement('form');
     // Use our inline checks instead of the site's global form validator, which can
     // otherwise append repeated "Required" labels to dynamically-created fields.
     form.setAttribute('novalidate', 'novalidate');
-    form.innerHTML = '<label>Full name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Phone number (optional)<input name="phone" type="tel" autocomplete="tel"></label><div class="aman-api-booking-actions"><button type="submit">Continue to review</button><button type="button" class="aman-api-close">Close</button></div>';
+    form.innerHTML = '<div class="aman-api-form-grid"><label>Guest name<input name="name" autocomplete="name" maxlength="120" required></label><label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="40" required></label></div><div class="aman-api-booking-actions"><button type="submit">Review reservation</button><button type="button" class="aman-api-secondary aman-api-back">Back to availability</button></div>';
     form.elements.namedItem('name').value = savedGuest.name || '';
     form.elements.namedItem('email').value = savedGuest.email || '';
     form.elements.namedItem('phone').value = savedGuest.phone || '';
-    form.querySelector('.aman-api-close').addEventListener('click', () => modal.classList.remove('is-open'));
-    results.appendChild(form);
+    form.querySelector('.aman-api-back').addEventListener('click', () => showRoomAvailability(modal, room));
+    panel.append(eyebrow, title, intro, form); results.appendChild(panel);
     form.addEventListener('submit', async (event) => {
       event.preventDefault(); const button = form.querySelector('[type="submit"]'); button.disabled = true;
       const guest = { name: form.elements.namedItem('name').value.trim(), email: form.elements.namedItem('email').value.trim(), phone: form.elements.namedItem('phone').value.trim() };
       if (guest.name.length < 2) { statusAfter(form, 'Please enter your full name.', true); button.disabled = false; return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guest.email)) { statusAfter(form, 'Please enter a valid email address.', true); button.disabled = false; return; }
+      if (!/^[+()\d\s.-]{7,40}$/.test(guest.phone)) { statusAfter(form, 'Please enter a valid phone number.', true); button.disabled = false; return; }
       showGuestReview(results, modal, room, guest);
     });
   }
 
   function showGuestReview(results, modal, room, guest) {
     results.replaceChildren();
-    const title = document.createElement('h2'); title.textContent = 'Review your reservation'; results.appendChild(title);
-    const summary = document.createElement('div'); summary.className = 'aman-api-status';
+    setBookingStage(modal, 4); updateStaySummary(modal, room);
+    const panel = document.createElement('section'); panel.className = 'aman-api-booking-card';
+    const eyebrow = document.createElement('div'); eyebrow.className = 'aman-api-booking-eyebrow'; eyebrow.textContent = 'Review before submitting';
+    const title = document.createElement('h3'); title.textContent = 'Confirm Your Reservation Details';
+    const intro = document.createElement('p'); intro.textContent = 'Please check the guest information and estimated stay total below before confirming.';
+    const summary = document.createElement('div'); summary.className = 'aman-api-review-lines';
     const nights = Math.max(1, Math.round((new Date(`${room.checkOut}T00:00:00`) - new Date(`${room.checkIn}T00:00:00`)) / 86400000));
     const details = [
-      ['Accommodation', room.name], ['Check-in', room.checkIn], ['Check-out', room.checkOut],
-      ['Length of stay', `${nights} night${nights === 1 ? '' : 's'}`],
+      ['Guest name', guest.name], ['Email', guest.email], ['Phone', guest.phone],
+      ['Room', room.name], ['Check-in / Check-out', `${room.checkIn} / ${room.checkOut}`],
       ['Guests', `${room.guests} guest${room.guests === 1 ? '' : 's'}`],
-      ['Lead guest', guest.name], ['Email', guest.email]
+      ['Original rate / night', room.nightlyFrom == null ? 'Rate on request' : `${room.currency || ''} ${Number(room.nightlyFrom).toLocaleString()}`],
+      ['Length of stay', `${nights} night${nights === 1 ? '' : 's'}`]
     ];
-    if (guest.phone) details.push(['Phone', guest.phone]);
-    details.forEach(([label, value]) => { const p = document.createElement('p'); const strong = document.createElement('strong'); strong.textContent = `${label}: `; p.append(strong, document.createTextNode(String(value || ''))); summary.appendChild(p); });
     const originalRate = room.nightlyFrom == null ? null : Number(room.nightlyFrom);
+    let total = null;
     if (Number.isFinite(originalRate)) {
-      const currency = room.currency || '';
-      const price = document.createElement('p');
-      const strong = document.createElement('strong'); strong.textContent = 'Stay estimate (50% offer): ';
-      price.append(strong, document.createTextNode(`${currency} ${(originalRate * 0.5 * nights).toLocaleString()} total (${currency} ${(originalRate * 0.5).toLocaleString()} per night)`));
-      summary.appendChild(price);
-      const note = document.createElement('p'); note.textContent = `Original rate: ${currency} ${originalRate.toLocaleString()} per night. Final pricing is subject to resort verification.`; summary.appendChild(note);
-    } else {
-      const note = document.createElement('p'); note.textContent = 'Rate on request; the resort will confirm the final price.'; summary.appendChild(note);
+      total = originalRate * 0.5 * nights;
+      details.push(['Discounted rate / night', `${room.currency || ''} ${(originalRate * 0.5).toLocaleString()} (50% offer)`]);
+      details.push(['Estimated total', `${room.currency || ''} ${total.toLocaleString()}`]);
     }
-    results.appendChild(summary);
+    details.forEach(([label, value], index) => {
+      const row = document.createElement('div'); row.className = `aman-api-review-row${index === details.length - 1 && total !== null ? ' aman-api-review-total' : ''}`;
+      const name = document.createElement('span'); name.textContent = label;
+      const valueNode = document.createElement('strong'); valueNode.textContent = String(value || '');
+      row.append(name, valueNode); summary.appendChild(row);
+    });
+    const note = document.createElement('p'); note.className = 'aman-api-review-note'; note.textContent = 'Estimated pricing and availability are subject to resort verification. Your request is not confirmed until the resort contacts you.';
     const actions = document.createElement('div'); actions.className = 'aman-api-booking-actions';
-    const back = document.createElement('button'); back.type = 'button'; back.textContent = 'Back to guest details'; back.addEventListener('click', () => showGuestHold(modal, room, guest));
-    const confirm = document.createElement('button'); confirm.type = 'button'; confirm.textContent = 'Confirm reservation request';
-    const close = document.createElement('button'); close.type = 'button'; close.className = 'aman-api-close'; close.textContent = 'Close'; close.addEventListener('click', () => modalClose(results));
+    const back = document.createElement('button'); back.type = 'button'; back.className = 'aman-api-secondary'; back.textContent = 'Edit details'; back.addEventListener('click', () => showGuestHold(modal, room, guest));
+    const confirm = document.createElement('button'); confirm.type = 'button'; confirm.textContent = 'Confirm reservation';
     const status = document.createElement('div'); status.className = 'aman-api-status'; status.setAttribute('role', 'status');
-    actions.append(back, confirm, close); results.append(actions, status);
+    actions.append(back, confirm); panel.append(eyebrow, title, intro, summary, note, actions, status); results.appendChild(panel);
     confirm.addEventListener('click', async () => {
       confirm.disabled = true; status.textContent = 'Submitting your reservation request…';
       try {
@@ -3024,6 +3143,7 @@ Philippines</div>
           const errors = Object.values(data.details?.fieldErrors || {}).flat().filter(Boolean).join(' ');
           throw new Error(errors || data.error || 'Unable to request reservation');
         }
+        updateStaySummary(modal, room, data.reservationId);
         showPaymentChoice(results, room, guest, data.reservationId);
       } catch (error) { status.textContent = error.message || 'Unable to request reservation.'; confirm.disabled = false; }
     });
@@ -3031,30 +3151,34 @@ Philippines</div>
 
   function showPaymentChoice(results, room, guest, reservationId) {
     results.replaceChildren();
-    const title = document.createElement('h2'); title.textContent = 'Choose how to pay'; results.appendChild(title);
-    const notice = document.createElement('p'); notice.textContent = `Reservation request ${reservationId} for ${room.name} has been recorded. It is not confirmed until the resort verifies availability and payment.`; results.appendChild(notice);
+    const modal = results.closest('.aman-api-booking-modal'); setBookingStage(modal, 5); updateStaySummary(modal, room, reservationId);
+    const panel = document.createElement('section'); panel.className = 'aman-api-booking-card';
+    const eyebrow = document.createElement('div'); eyebrow.className = 'aman-api-booking-eyebrow'; eyebrow.textContent = 'Payment method';
+    const title = document.createElement('h3'); title.textContent = 'Choose How to Pay';
+    const notice = document.createElement('p'); notice.textContent = `Reservation request ${reservationId} for ${room.name} has been recorded. It is not confirmed until the resort verifies availability and payment.`;
     const options = document.createElement('div'); options.className = 'aman-api-payment-choices';
-    const card = document.createElement('button'); card.type = 'button'; card.className = 'aman-api-payment-choice'; card.innerHTML = '<strong>CARD PAYMENT</strong><span>Credit or debit card</span>';
-    const bank = document.createElement('button'); bank.type = 'button'; bank.className = 'aman-api-payment-choice'; bank.innerHTML = '<strong>BANK TRANSFER</strong><span>Transfer to resort account</span>';
-    options.append(card, bank); results.appendChild(options);
+    const card = document.createElement('button'); card.type = 'button'; card.className = 'aman-api-payment-choice'; card.innerHTML = '<strong>CARD PAYMENT</strong><span>Credit or debit card · currently unavailable</span>';
+    const bank = document.createElement('button'); bank.type = 'button'; bank.className = 'aman-api-payment-choice'; bank.innerHTML = '<strong>BANK TRANSFER</strong><span>Transfer to the resort account and upload your receipt</span>';
+    options.append(card, bank); panel.append(eyebrow, title, notice, options); results.appendChild(panel);
     const unavailable = document.createElement('div'); unavailable.className = 'aman-api-status'; unavailable.hidden = true;
     const unavailableTitle = document.createElement('strong'); unavailableTitle.textContent = 'Card payment unavailable';
     const unavailableText = document.createElement('p'); unavailableText.textContent = 'Online card payment is not available. Please continue with bank transfer instead.';
     const continueBank = document.createElement('button'); continueBank.type = 'button'; continueBank.className = 'aman-api-room-card__cta'; continueBank.textContent = 'Continue with bank transfer';
     continueBank.addEventListener('click', () => showPaymentStep(results, room, guest, reservationId));
-    unavailable.append(unavailableTitle, unavailableText, continueBank); results.appendChild(unavailable);
+    unavailable.append(unavailableTitle, unavailableText, continueBank); panel.appendChild(unavailable);
     card.addEventListener('click', () => { unavailable.hidden = false; unavailable.scrollIntoView({behavior:'smooth',block:'nearest'}); });
     bank.addEventListener('click', () => showPaymentStep(results, room, guest, reservationId));
-    const actions = document.createElement('div'); actions.className = 'aman-api-booking-actions';
-    const close = document.createElement('button'); close.type = 'button'; close.className = 'aman-api-close'; close.textContent = 'Close'; close.addEventListener('click', () => modalClose(results));
-    actions.appendChild(close); results.appendChild(actions);
   }
 
   async function showPaymentStep(results, room, guest, reservationId) {
     results.replaceChildren();
-    const title = document.createElement('h2'); title.textContent = 'Bank transfer details'; results.appendChild(title);
-    const notice = document.createElement('p'); notice.textContent = `Reservation request ${reservationId} has been recorded. Transfer payment, upload your receipt, then submit it for resort verification.`; results.appendChild(notice);
-    const bankBox = document.createElement('div'); bankBox.className = 'aman-api-status'; bankBox.textContent = 'Loading the resort bank account details…'; results.appendChild(bankBox);
+    const modal = results.closest('.aman-api-booking-modal'); setBookingStage(modal, 5); updateStaySummary(modal, room, reservationId);
+    const panel = document.createElement('section'); panel.className = 'aman-api-booking-card';
+    const eyebrow = document.createElement('div'); eyebrow.className = 'aman-api-booking-eyebrow'; eyebrow.textContent = 'Bank transfer details';
+    const title = document.createElement('h3'); title.textContent = 'Send Payment to';
+    const notice = document.createElement('p'); notice.textContent = `Use request reference ${reservationId} as your transfer description. Upload your receipt after the transfer for resort verification.`;
+    const bankBox = document.createElement('div'); bankBox.className = 'aman-api-bank-details'; bankBox.textContent = 'Loading the resort bank account details…';
+    panel.append(eyebrow, title, notice, bankBox); results.appendChild(panel);
     let instructions = {};
     try {
       const response = await api('/api/booking/payment-instructions');
@@ -3063,8 +3187,8 @@ Philippines</div>
       instructions = data.bankTransfer || {};
       bankBox.replaceChildren();
       const lines = [
-        ['Bank', instructions.bankName], ['Account name', instructions.accountName],
-        ['Account number', instructions.accountNumber], ['Branch', instructions.branch]
+        ['Account number', instructions.accountNumber], ['Account name', instructions.accountName],
+        ['Bank', instructions.bankName], ['Branch', instructions.branch]
       ].filter(([, value]) => value);
       lines.forEach(([label, value]) => { const p = document.createElement('p'); const strong = document.createElement('strong'); strong.textContent = `${label}: `; p.append(strong, document.createTextNode(value)); bankBox.appendChild(p); });
       const extra = document.createElement('p'); extra.textContent = instructions.instructions || 'Use your reservation reference as the bank transfer description.'; bankBox.appendChild(extra);
@@ -3073,23 +3197,27 @@ Philippines</div>
 
     const proofForm = document.createElement('form');
     proofForm.setAttribute('novalidate', 'novalidate');
-    proofForm.innerHTML = '<label>Upload payment receipt (JPG, PNG, WebP or PDF; maximum 5 MB)<input name="receipt" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"></label><div class="aman-api-booking-actions"><button type="submit">Submit</button><button type="button" class="aman-api-close">Close</button></div>';
-    proofForm.querySelector('.aman-api-close').addEventListener('click', () => modalClose(results));
+    proofForm.innerHTML = '<div class="aman-api-booking-eyebrow">Payment receipt</div><h3>Send Your Payment Receipt</h3><p>After making your transfer, upload the receipt for the resort to verify. JPG, PNG, WebP or PDF; maximum 5 MB.</p><label>Payment receipt<input name="receipt" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required></label><div class="aman-api-booking-actions"><button type="submit">Upload receipt</button><button type="button" class="aman-api-secondary aman-api-back">Back to payment options</button></div>';
+    proofForm.querySelector('.aman-api-back').addEventListener('click', () => showPaymentChoice(results, room, guest, reservationId));
     const status = document.createElement('div'); status.className = 'aman-api-status'; status.setAttribute('role', 'status');
-    results.append(proofForm, status);
+    panel.append(proofForm, status);
     proofForm.addEventListener('submit', async (event) => {
       event.preventDefault();
       const file = proofForm.elements.namedItem('receipt').files?.[0];
       const button = proofForm.querySelector('[type="submit"]');
       if (!file) { status.textContent = 'Choose your receipt file first.'; return; }
+      if (!['image/jpeg', 'image/png', 'image/webp', 'application/pdf'].includes(file.type)) { status.textContent = 'Choose a JPG, PNG, WebP, or PDF file.'; return; }
       if (file.size > 5 * 1024 * 1024) { status.textContent = 'The receipt must be 5 MB or smaller.'; return; }
       button.disabled = true; status.textContent = 'Uploading receipt…';
       const body = new FormData(); body.append('receipt', file); body.append('reservationId', reservationId); body.append('email', guest.email); body.append('name', guest.name);
       try {
         const response = await fetch(`${API}/api/booking/payment-proof`, { method: 'POST', body });
         const data = await response.json(); if (!response.ok) throw new Error(data.error || 'Unable to upload receipt.');
-        status.textContent = 'Receipt submitted successfully. The resort will verify your transfer and contact you about confirmation.';
-        button.textContent = 'Submitted';
+        status.textContent = 'Payment proof received. The resort will verify your transfer and contact you about reservation confirmation. This receipt is not a confirmation of the stay.';
+        button.textContent = 'Receipt submitted';
+        const done = document.createElement('button'); done.type = 'button'; done.className = 'aman-api-secondary'; done.textContent = 'Done'; done.addEventListener('click', () => modal.classList.remove('is-open'));
+        const print = document.createElement('button'); print.type = 'button'; print.className = 'aman-api-secondary'; print.textContent = 'Print / save'; print.addEventListener('click', () => window.print());
+        proofForm.querySelector('.aman-api-booking-actions').append(print, done);
       } catch (error) { status.textContent = error.message; button.disabled = false; }
     });
   }
