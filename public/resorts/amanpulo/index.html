@@ -2750,10 +2750,31 @@ Philippines</div>
         if (!data.rooms?.length) { results.textContent = 'No rooms are available for these guest details.'; return; }
         const heading = document.createElement('p'); heading.textContent = 'Available stays'; results.appendChild(heading);
         data.rooms.forEach((room) => {
-          const button = document.createElement('button'); button.type = 'button'; button.className = 'aman-api-room';
-          const name = document.createElement('strong'); name.textContent = room.name;
-          const detail = document.createElement('span'); detail.textContent = `From ${room.currency} ${room.nightlyFrom.toLocaleString()} per night · up to ${room.maxGuests} guests`;
-          button.append(name, detail); button.addEventListener('click', () => showGuestHold(modal, { ...room, checkIn: form.checkIn.value, checkOut: form.checkOut.value, guests: Number(form.guests.value) })); results.appendChild(button);
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'aman-api-room';
+
+          const name = document.createElement('strong');
+          name.textContent = room.name;
+
+          const detail = document.createElement('span');
+          const originalRate = Number(room.nightlyFrom);
+
+          if (room.nightlyFrom == null || !Number.isFinite(originalRate)) {
+            detail.textContent = `Rate on request · up to ${room.maxGuests} guests`;
+          } else {
+            const discountedRate = originalRate * 0.5;
+            detail.textContent = `From ${room.currency} ${discountedRate.toLocaleString()} per night (was ${originalRate.toLocaleString()} · 50% off) · up to ${room.maxGuests} guests`;
+          }
+
+          button.append(name, detail);
+          button.addEventListener('click', () => showGuestHold(modal, {
+            ...room,
+            checkIn: form.checkIn.value,
+            checkOut: form.checkOut.value,
+            guests: Number(form.guests.value)
+          }));
+          results.appendChild(button);
         });
       } catch (error) { results.textContent = error.message || 'Availability is unavailable.'; }
     });
