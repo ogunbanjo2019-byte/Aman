@@ -2741,6 +2741,13 @@ Philippines</div>
     .aman-api-room-card__rate strong{display:block;margin-top:3px;color:#272522;font-size:15px}
     .aman-api-room-card__cta{margin-top:10px;padding:11px 15px;border:0;background:#a77e4f;color:#fff;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;cursor:pointer}
     .aman-api-room-card__cta:hover{background:#88633c}
+    .aman-api-payment-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+    .aman-api-payment-choice{min-height:76px;padding:16px;text-align:left;border:1px solid #cfc8bd;background:#fff;color:#222;cursor:pointer}
+    .aman-api-payment-choice:hover,.aman-api-payment-choice:focus{border-color:#a77e4f;outline:2px solid #a77e4f}
+    .aman-api-payment-choice strong,.aman-api-payment-choice span{display:block}
+    .aman-api-payment-choice strong{font-size:12px;letter-spacing:.08em}
+    .aman-api-payment-choice span{margin-top:5px;color:#77716a;font-size:12px}
+    @media(max-width:600px){.aman-api-payment-choices{grid-template-columns:1fr}}
     @media(max-width:900px){.aman-api-results-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:600px){.aman-api-booking-modal{justify-content:center}.aman-api-booking-panel{width:100%;height:100dvh;max-height:100dvh;padding:24px 16px}.aman-api-results-grid{grid-template-columns:1fr}.aman-api-room-card{grid-template-columns:120px 1fr;gap:12px;padding:11px}.aman-api-room-card__media img{height:155px}.aman-api-room-card__body h3{font-size:18px}.aman-api-room-card__cta{width:100%;padding:10px 6px;font-size:9px}}
 
@@ -2818,7 +2825,7 @@ Philippines</div>
     if (modal) return modal;
     modal = document.createElement('div');
     modal.className = 'aman-api-booking-modal';
-    modal.innerHTML = `<section class="aman-api-booking-panel" role="dialog" aria-modal="true" aria-labelledby="aman-api-booking-title"><h2 id="aman-api-booking-title">Book your stay</h2><form class="aman-api-booking-form"><label>Check-in<input name="checkIn" type="date" required></label><label>Check-out<input name="checkOut" type="date" required></label><label>Guests<input name="guests" type="number" min="1" max="30" value="2" required></label><div class="aman-api-booking-actions"><button type="submit">Check availability</button><button type="button" class="aman-api-close">Close</button></div></form><div class="aman-api-booking-results" aria-live="polite"></div></section>`;
+    modal.innerHTML = `<section class="aman-api-booking-panel" role="dialog" aria-modal="true" aria-labelledby="aman-api-booking-title"><h2 id="aman-api-booking-title">Book your stay</h2><form class="aman-api-booking-form" novalidate><label>Check-in<input name="checkIn" type="date"></label><label>Check-out<input name="checkOut" type="date"></label><label>Guests<input name="guests" type="number" min="1" max="30" value="2"></label><div class="aman-api-booking-actions"><button type="submit">Check availability</button><button type="button" class="aman-api-close">Close</button></div></form><div class="aman-api-booking-results" aria-live="polite"></div></section>`;
     document.body.appendChild(modal);
     modal.addEventListener('click', (event) => { if (event.target === modal || event.target.closest('.aman-api-close')) modal.classList.remove('is-open'); });
     modal.querySelector('form').addEventListener('submit', async (event) => {
@@ -2977,15 +2984,36 @@ Philippines</div>
           const errors = Object.values(data.details?.fieldErrors || {}).flat().filter(Boolean).join(' ');
           throw new Error(errors || data.error || 'Unable to request reservation');
         }
-        showPaymentStep(results, room, guest, data.reservationId);
+        showPaymentChoice(results, room, guest, data.reservationId);
       } catch (error) { statusAfter(form, error.message || 'Unable to request reservation.', true); button.disabled = false; }
     });
   }
 
+  function showPaymentChoice(results, room, guest, reservationId) {
+    results.replaceChildren();
+    const title = document.createElement('h2'); title.textContent = 'Choose how to pay'; results.appendChild(title);
+    const notice = document.createElement('p'); notice.textContent = `Reservation request ${reservationId} for ${room.name} has been recorded. It is not confirmed until the resort verifies availability and payment.`; results.appendChild(notice);
+    const options = document.createElement('div'); options.className = 'aman-api-payment-choices';
+    const card = document.createElement('button'); card.type = 'button'; card.className = 'aman-api-payment-choice'; card.innerHTML = '<strong>CARD PAYMENT</strong><span>Credit or debit card</span>';
+    const bank = document.createElement('button'); bank.type = 'button'; bank.className = 'aman-api-payment-choice'; bank.innerHTML = '<strong>BANK TRANSFER</strong><span>Transfer to resort account</span>';
+    options.append(card, bank); results.appendChild(options);
+    const unavailable = document.createElement('div'); unavailable.className = 'aman-api-status'; unavailable.hidden = true;
+    const unavailableTitle = document.createElement('strong'); unavailableTitle.textContent = 'Card payment unavailable';
+    const unavailableText = document.createElement('p'); unavailableText.textContent = 'Online card payment is not available. Please continue with bank transfer instead.';
+    const continueBank = document.createElement('button'); continueBank.type = 'button'; continueBank.className = 'aman-api-room-card__cta'; continueBank.textContent = 'Continue with bank transfer';
+    continueBank.addEventListener('click', () => showPaymentStep(results, room, guest, reservationId));
+    unavailable.append(unavailableTitle, unavailableText, continueBank); results.appendChild(unavailable);
+    card.addEventListener('click', () => { unavailable.hidden = false; unavailable.scrollIntoView({behavior:'smooth',block:'nearest'}); });
+    bank.addEventListener('click', () => showPaymentStep(results, room, guest, reservationId));
+    const actions = document.createElement('div'); actions.className = 'aman-api-booking-actions';
+    const close = document.createElement('button'); close.type = 'button'; close.className = 'aman-api-close'; close.textContent = 'Close'; close.addEventListener('click', () => modalClose(results));
+    actions.appendChild(close); results.appendChild(actions);
+  }
+
   async function showPaymentStep(results, room, guest, reservationId) {
     results.replaceChildren();
-    const title = document.createElement('h2'); title.textContent = 'Bank transfer and payment proof'; results.appendChild(title);
-    const notice = document.createElement('p'); notice.textContent = `Reservation request ${reservationId} has been recorded. It is not confirmed until the resort verifies availability and payment.`; results.appendChild(notice);
+    const title = document.createElement('h2'); title.textContent = 'Bank transfer details'; results.appendChild(title);
+    const notice = document.createElement('p'); notice.textContent = `Reservation request ${reservationId} has been recorded. Transfer payment, upload your receipt, then submit it for resort verification.`; results.appendChild(notice);
     const bankBox = document.createElement('div'); bankBox.className = 'aman-api-status'; bankBox.textContent = 'Loading the resort bank account details…'; results.appendChild(bankBox);
     let instructions = {};
     try {
@@ -3004,7 +3032,8 @@ Philippines</div>
     } catch (error) { bankBox.textContent = `${error.message} Please contact the resort before making a transfer.`; }
 
     const proofForm = document.createElement('form');
-    proofForm.innerHTML = '<label>Upload payment receipt (JPG, PNG, WebP or PDF; maximum 5 MB)<input name="receipt" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required></label><div class="aman-api-booking-actions"><button type="submit">Upload payment proof</button><button type="button" class="aman-api-close">Done</button></div>';
+    proofForm.setAttribute('novalidate', 'novalidate');
+    proofForm.innerHTML = '<label>Upload payment receipt (JPG, PNG, WebP or PDF; maximum 5 MB)<input name="receipt" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"></label><div class="aman-api-booking-actions"><button type="submit">Submit</button><button type="button" class="aman-api-close">Close</button></div>';
     proofForm.querySelector('.aman-api-close').addEventListener('click', () => modalClose(results));
     const status = document.createElement('div'); status.className = 'aman-api-status'; status.setAttribute('role', 'status');
     results.append(proofForm, status);
@@ -3019,8 +3048,8 @@ Philippines</div>
       try {
         const response = await fetch(`${API}/api/booking/payment-proof`, { method: 'POST', body });
         const data = await response.json(); if (!response.ok) throw new Error(data.error || 'Unable to upload receipt.');
-        status.textContent = 'Receipt received. The resort will verify your transfer and contact you about confirmation.';
-        button.textContent = 'Receipt uploaded';
+        status.textContent = 'Receipt submitted successfully. The resort will verify your transfer and contact you about confirmation.';
+        button.textContent = 'Submitted';
       } catch (error) { status.textContent = error.message; button.disabled = false; }
     });
   }
