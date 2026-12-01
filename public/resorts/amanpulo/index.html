@@ -2702,6 +2702,20 @@ Philippines</div>
 (() => {
   'use strict';
   const API = (window.AMANPULO_API_URL || window.location.origin).replace(/\/$/, '');
+  const ROOM_IMAGE_FALLBACKS = {
+    'beach-casita': '/sites/default/files/styles/full_size_extra_large/public/2021-02/Beach%20Casita%2C%20Amanpulo%2C%20Philippines_9.webp?itok=gFMPgd2s',
+    'beach-pool-casita': '/sites/default/files/styles/full_size_extra_large/public/2022-04/Amanpulo%2C%20Beach%20Pool%20Casita%2C%20View_0.webp?itok=0ZErl2Ao',
+    'deluxe-hillside-casita': '/sites/default/files/styles/full_size_extra_large/public/2021-02/Deluxe%20Hillside%20Casita%2C%20Amanpulo%2C%20Philippines_2.webp?itok=USJPRji0',
+    'grand-beach-pool-casita': '/sites/default/files/styles/full_size_extra_large/public/2025-09/Casita%20Beach.webp?itok=dUA9DhWJ',
+    'hillside-casita': '/sites/default/files/styles/full_size_extra_large/public/2021-02/Hillside%20Casitas%2C%20Amanpulo%2C%20Philippines_2.webp?itok=LqrIp6OI',
+    'treetop-casita': '/sites/default/files/styles/full_size_extra_large/public/2021-02/Treetop-Casita%2C-Amanpulo%2C-Philippines_3.webp?itok=wV0LsdxG',
+    'treetop-pool-casita': '/sites/default/files/styles/full_size_extra_large/public/2021-05/Amanpulo%2C%20Accomodation%20-%20Treetop%20Pool%20Casita.webp?itok=MM2AERvI',
+    'one-bedroom-villa': '/sites/default/files/styles/full_size_extra_large/public/2023-05/amanpulo_-_villa_bedroom.webp?itok=8labcvDV',
+    'two-bedroom-villa': '/sites/default/files/styles/full_size_extra_large/public/2023-04/amanpulo_philippines_-_two-bedroom_villa_bathroom.webp?itok=8gI-MAeW',
+    'three-bedroom-villa': '/sites/default/files/styles/full_size_extra_large/public/2023-04/amanpulo-three-bedroom-villa-pool.webp?itok=-33AEJgK',
+    'four-bedroom-lagoon-villa': '/sites/default/files/styles/full_size_extra_large/public/2024-09/amanpulo_bedroom.webp?itok=Gy38mCJj',
+    'four-bedroom-palawan-villa': '/sites/default/files/styles/full_size_extra_large/public/2023-04/Amanpulo%2C%20Philippines%20-%20Four-Bedroom%20Villa%20Lounge%20Area.webp?itok=37Qkqity'
+  };
   const api = (path, options = {}) => fetch(`${API}${path}`, { headers: { 'Content-Type': 'application/json', ...(options.headers || {}) }, ...options });
 
   const styles = document.createElement('style');
@@ -2842,9 +2856,15 @@ Philippines</div>
           const image = document.createElement('img');
           image.alt = room.name || 'Amanpulo accommodation';
           image.loading = 'lazy';
-          const imagePath = room.images?.[0];
+          const imagePath = room.images?.[0] || ROOM_IMAGE_FALLBACKS[room.roomTypeId];
           image.src = imagePath ? new URL(imagePath, 'https://www.aman.com').href : '/amanpulo-hero.webp';
           image.onerror = () => {
+            const roomPhoto = ROOM_IMAGE_FALLBACKS[room.roomTypeId];
+            const roomPhotoUrl = roomPhoto ? new URL(roomPhoto, 'https://www.aman.com').href : null;
+            if (roomPhotoUrl && image.src !== roomPhotoUrl) {
+              image.src = roomPhotoUrl;
+              return;
+            }
             image.onerror = null;
             image.src = '/amanpulo-hero.webp';
           };
