@@ -2779,11 +2779,16 @@ Philippines</div>
     .aman-api-status{margin:16px 0;padding:14px 16px;border:1px solid #e9e5de;background:#f8f5ef;color:#436b4d;font-size:12px;line-height:1.65}
     .aman-api-status p{margin:0 0 8px}.aman-api-status p:last-child{margin-bottom:0}
     .aman-api-payment-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
-    .aman-api-payment-choice{min-height:88px;padding:16px;text-align:left;border:1px solid #e9e5de;background:#fff;color:#102632;cursor:pointer}
-    .aman-api-payment-choice:hover,.aman-api-payment-choice:focus{border-color:#a77b4a;outline:2px solid #a77b4a}
-    .aman-api-payment-choice strong,.aman-api-payment-choice span{display:block}
-    .aman-api-payment-choice strong{font-size:10px;letter-spacing:.13em}
-    .aman-api-payment-choice span{margin-top:6px;color:#777d79;font-size:11px}
+    .aman-api-payment-choice{width:min(100%,300px);min-height:92px;display:flex;align-items:center;gap:15px;padding:15px 19px;border:0;background:#145360;color:#fff;text-align:left;cursor:pointer;transition:background .2s}
+    .aman-api-payment-choice:hover{background:#103f49}
+    .aman-api-payment-choice:focus-visible{outline:2px solid #c9a568;outline-offset:3px}
+    .aman-api-method-icon{width:43px;height:43px;flex:0 0 43px;display:grid!important;place-items:center;margin:0!important;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.1)}
+    .aman-api-method-icon svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.5}
+    .aman-api-method-copy{display:block!important;margin:0!important;color:#fff!important}
+    .aman-api-payment-choice .aman-api-method-copy strong{display:block;font-size:11px;letter-spacing:.12em}
+    .aman-api-payment-choice .aman-api-method-copy span{display:block;margin-top:3px;color:#d7e7e6;font-size:10px;line-height:1.45}
+    .aman-api-card-unavailable{border-left:3px solid #c9a568;background:#fff8ec;color:#263437}
+    .aman-api-success-status{border-color:#d7e6da;border-left:3px solid #436b4d;background:#f2f7f2;color:#365b3f}
     .aman-api-bank-details{margin:18px 0;padding:17px 19px;background:#fff;border:1px solid #ece8e0}
     .aman-api-bank-details p{margin:0;padding:9px 0;border-bottom:1px solid #efede8;color:#777d79;font-size:11px}
     .aman-api-bank-details p:last-child{border-bottom:0}.aman-api-bank-details strong{color:#263437}
@@ -3157,10 +3162,10 @@ Philippines</div>
     const title = document.createElement('h3'); title.textContent = 'Choose How to Pay';
     const notice = document.createElement('p'); notice.textContent = `Reservation request ${reservationId} for ${room.name} has been recorded. It is not confirmed until the resort verifies availability and payment.`;
     const options = document.createElement('div'); options.className = 'aman-api-payment-choices';
-    const card = document.createElement('button'); card.type = 'button'; card.className = 'aman-api-payment-choice'; card.innerHTML = '<strong>CARD PAYMENT</strong><span>Credit or debit card · currently unavailable</span>';
-    const bank = document.createElement('button'); bank.type = 'button'; bank.className = 'aman-api-payment-choice'; bank.innerHTML = '<strong>BANK TRANSFER</strong><span>Transfer to the resort account and upload your receipt</span>';
+    const card = document.createElement('button'); card.type = 'button'; card.className = 'aman-api-payment-choice'; card.innerHTML = '<span class="aman-api-method-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"></rect><path d="M3.5 9h17"></path></svg></span><span class="aman-api-method-copy"><strong>CARD PAYMENT</strong><span>Credit or debit card · unavailable</span></span>';
+    const bank = document.createElement('button'); bank.type = 'button'; bank.className = 'aman-api-payment-choice'; bank.innerHTML = '<span class="aman-api-method-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9h18M5 9v9m5-9v9m4-9v9m5-9v9M3 20h18M12 3l9 5H3l9-5Z"></path></svg></span><span class="aman-api-method-copy"><strong>BANK TRANSFER</strong><span>Transfer to the resort account and upload your receipt</span></span>';
     options.append(card, bank); panel.append(eyebrow, title, notice, options); results.appendChild(panel);
-    const unavailable = document.createElement('div'); unavailable.className = 'aman-api-status'; unavailable.hidden = true;
+    const unavailable = document.createElement('div'); unavailable.className = 'aman-api-status aman-api-card-unavailable'; unavailable.hidden = true;
     const unavailableTitle = document.createElement('strong'); unavailableTitle.textContent = 'Card payment unavailable';
     const unavailableText = document.createElement('p'); unavailableText.textContent = 'Online card payment is not available. Please continue with bank transfer instead.';
     const continueBank = document.createElement('button'); continueBank.type = 'button'; continueBank.className = 'aman-api-room-card__cta'; continueBank.textContent = 'Continue with bank transfer';
@@ -3213,6 +3218,7 @@ Philippines</div>
       try {
         const response = await fetch(`${API}/api/booking/payment-proof`, { method: 'POST', body });
         const data = await response.json(); if (!response.ok) throw new Error(data.error || 'Unable to upload receipt.');
+        status.classList.add('aman-api-success-status');
         status.textContent = 'Payment proof received. The resort will verify your transfer and contact you about reservation confirmation. This receipt is not a confirmation of the stay.';
         button.textContent = 'Receipt submitted';
         const done = document.createElement('button'); done.type = 'button'; done.className = 'aman-api-secondary'; done.textContent = 'Done'; done.addEventListener('click', () => modal.classList.remove('is-open'));
