@@ -1,1 +1,1 @@
-window.AMANPULO_API_URL = 'https://YOUR-RENDER-SERVICE.onrender.com';
+window.AMANPULO_API_URL = 'http://anan-backend.onrender.com/';
