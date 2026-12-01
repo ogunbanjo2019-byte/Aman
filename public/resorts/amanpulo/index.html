@@ -2716,7 +2716,7 @@ Philippines</div>
     'four-bedroom-lagoon-villa': '/amanpulo-room-photos/four-bedroom-lagoon-villa.webp',
     'four-bedroom-palawan-villa': '/amanpulo-room-photos/four-bedroom-palawan-villa.webp'
   };
-  const api = (path, options = {}) => fetch(`${API}${path}`, { headers: { 'Content-Type': 'application/json', ...(options.headers || {}) }, ...options });
+  const api = (path, options = {}) => fetch(`${API}${path}`, { ...options, headers: { 'Content-Type': 'application/json', ...(options.headers || {}) } });
 
   const styles = document.createElement('style');
   styles.textContent = `
