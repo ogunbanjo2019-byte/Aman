@@ -103,6 +103,55 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script id="amanpulo-currency-loader">
 (function(){var s=document.createElement('script');s.src=window.location.origin+'/amanpulo-currency.js';s.defer=true;document.head.appendChild(s);})();
 </script>
+
+<style id="aman-mobile-menu-fix">
+@media (max-width: 767px) {
+  #hamburger { position: relative; z-index: 100002; cursor: pointer; }
+  .header__global-nav { display: none !important; }
+  .header__global-nav.aman-mobile-menu-open {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 100001 !important;
+    width: 100vw;
+    height: 100dvh;
+    overflow-y: auto !important;
+    background: #fff !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  .header__global-nav.aman-mobile-menu-open .global-navigation-wrap {
+    display: block !important;
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    min-height: 100%;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    transform: none !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: #fff !important;
+  }
+  .header__global-nav.aman-mobile-menu-open .global-navigation,
+  .header__global-nav.aman-mobile-menu-open #global-nav-nav {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  .header__global-nav.aman-mobile-menu-open .global-navigation__close {
+    display: block !important;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    margin-left: auto;
+    background: #fff;
+  }
+  .header__global-nav.aman-mobile-menu-open .header__global-nav-overlay { display: none !important; }
+  body.aman-mobile-menu-active { overflow: hidden !important; }
+}
+</style>
 </head>
 
     <body class="sticky-whole-header--enabled bg-primary page-nid-1406 vietnamese-fonts site-name--default page-title--visible path-node page-node-type-property">
@@ -2830,6 +2879,45 @@ Philippines</div>
   if (!origin || origin === 'null') return;
   const load = (name, next) => { const script = document.createElement('script'); script.src = `${origin}/${name}`; script.onload = next || null; document.head.appendChild(script); };
   load('amanpulo-payment-details.js', () => load('amanpulo-api-bridge.js', () => load('amanpulo-contact.js')));
+})();
+</script>
+
+<script id="aman-mobile-menu-handler">
+(() => {
+  const button = document.getElementById('hamburger');
+  const menu = document.querySelector('.header__global-nav');
+  if (!button || !menu || button.dataset.mobileMenuReady) return;
+  button.dataset.mobileMenuReady = 'true';
+  button.setAttribute('aria-controls', 'global-navigation');
+  button.setAttribute('aria-expanded', 'false');
+
+  const isMobile = () => window.matchMedia('(max-width: 767px)').matches;
+  const setOpen = (open) => {
+    if (!isMobile()) return;
+    menu.classList.toggle('aman-mobile-menu-open', open);
+    document.body.classList.toggle('aman-mobile-menu-active', open);
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Close main menu' : 'Open main menu');
+  };
+
+  button.addEventListener('click', (event) => {
+    if (!isMobile()) return;
+    event.preventDefault();
+    setOpen(!menu.classList.contains('aman-mobile-menu-open'));
+  });
+  menu.addEventListener('click', (event) => {
+    if (event.target.closest('.header-menu-close')) setOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.classList.contains('aman-mobile-menu-open')) setOpen(false);
+  });
+  window.addEventListener('resize', () => {
+    if (!isMobile()) {
+      menu.classList.remove('aman-mobile-menu-open');
+      document.body.classList.remove('aman-mobile-menu-active');
+      button.setAttribute('aria-expanded', 'false');
+    }
+  });
 })();
 </script>
 </body>
