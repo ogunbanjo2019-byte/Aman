@@ -2709,8 +2709,27 @@ Philippines</div>
     .aman-api-status{margin:16px 0;padding:12px 14px;border:1px solid currentColor;font-size:13px;line-height:1.4}
     .aman-api-booking-modal{position:fixed;inset:0;z-index:10000;display:none;background:rgba(0,0,0,.45);align-items:flex-start;justify-content:flex-end}
     .aman-api-booking-modal.is-open{display:flex}
-    .aman-api-booking-panel{width:min(460px,100%);height:100%;overflow:auto;background:#f3eee7;color:#161616;padding:36px 28px;box-shadow:-8px 0 30px rgba(0,0,0,.18)}
+    .aman-api-booking-panel{width:min(1180px,100%);height:min(94vh,920px);overflow:auto;background:#f3eee7;color:#161616;padding:30px 28px;box-shadow:-8px 0 30px rgba(0,0,0,.18);box-sizing:border-box}
     .aman-api-booking-panel h2{margin:0 0 24px;font:300 30px/1.1 Georgia,serif}
+    .aman-api-results-summary{margin:12px 0 18px;color:#756e64;font-size:13px}
+    .aman-api-results-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .aman-api-room-card{display:grid;grid-template-columns:minmax(110px,42%) 1fr;gap:16px;align-items:center;min-height:220px;padding:14px;background:#fff;border:1px solid #e6e0d7;box-sizing:border-box}
+    .aman-api-room-card__media{position:relative;min-width:0}
+    .aman-api-room-card__media img{display:block;width:100%;height:180px;object-fit:cover;background:#eee}
+    .aman-api-discount-badge{position:absolute;left:8px;top:8px;padding:6px 8px;background:#9e5148;color:#fff;font-size:10px;font-weight:700;letter-spacing:.05em}
+    .aman-api-room-card__body{min-width:0}
+    .aman-api-room-card__eyebrow{margin:0 0 7px;color:#897a61;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+    .aman-api-room-card__body h3{margin:0 0 8px;font:400 21px/1.15 Georgia,serif}
+    .aman-api-room-card__description{margin:0 0 10px;color:#77716a;font-size:12px;line-height:1.55}
+    .aman-api-room-card__availability{margin:0 0 10px;color:#77716a;font-size:11px}
+    .aman-api-room-card__rate{padding-top:9px;border-top:1px solid #eee9e2;font-size:12px}
+    .aman-api-room-card__rate s{color:#878078}
+    .aman-api-room-card__rate strong{display:block;margin-top:3px;color:#272522;font-size:15px}
+    .aman-api-room-card__cta{margin-top:10px;padding:11px 15px;border:0;background:#a77e4f;color:#fff;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;cursor:pointer}
+    .aman-api-room-card__cta:hover{background:#88633c}
+    @media(max-width:900px){.aman-api-results-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.aman-api-booking-modal{justify-content:center}.aman-api-booking-panel{width:100%;height:100dvh;max-height:100dvh;padding:24px 16px}.aman-api-results-grid{grid-template-columns:1fr}.aman-api-room-card{grid-template-columns:120px 1fr;gap:12px;padding:11px}.aman-api-room-card__media img{height:155px}.aman-api-room-card__body h3{font-size:18px}.aman-api-room-card__cta{width:100%;padding:10px 6px;font-size:9px}}
+
     .aman-api-booking-panel label{display:block;margin:14px 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
     .aman-api-booking-panel input,.aman-api-booking-panel select{width:100%;box-sizing:border-box;padding:11px;border:1px solid #777;background:#fff;font:inherit}
     .aman-api-booking-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
@@ -2798,47 +2817,89 @@ Philippines</div>
         if (!response.ok) throw new Error(data.error || 'Availability is unavailable');
         results.replaceChildren();
         if (!data.rooms?.length) { results.textContent = 'No rooms are available for these guest details.'; return; }
-        const heading = document.createElement('p'); heading.textContent = 'Available stays'; results.appendChild(heading);
-        data.rooms.forEach((room) => {
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.className = 'aman-api-room';
+        const checkIn = form.elements.namedItem('checkIn').value;
+        const checkOut = form.elements.namedItem('checkOut').value;
+        const nights = Math.max(1, Math.round((new Date(checkOut) - new Date(checkIn)) / 86400000));
+        const summary = document.createElement('p');
+        summary.className = 'aman-api-results-summary';
+        summary.textContent = `${checkIn} – ${checkOut} · ${nights} night${nights === 1 ? '' : 's'} · ${form.elements.namedItem('guests').value} guest${Number(form.elements.namedItem('guests').value) === 1 ? '' : 's'}`;
+        results.appendChild(summary);
 
+        const heading = document.createElement('h2');
+        heading.textContent = 'Available stays';
+        results.appendChild(heading);
+
+        const grid = document.createElement('div');
+        grid.className = 'aman-api-results-grid';
+        results.appendChild(grid);
+
+        data.rooms.forEach((room) => {
+          const card = document.createElement('article');
+          card.className = 'aman-api-room-card';
+
+          const media = document.createElement('div');
+          media.className = 'aman-api-room-card__media';
           const image = document.createElement('img');
           image.alt = room.name || 'Amanpulo accommodation';
           image.loading = 'lazy';
           const imagePath = room.images?.[0];
-          if (imagePath) {
-            image.src = new URL(imagePath, 'https://www.aman.com').href;
-            image.onerror = () => {
-              image.onerror = null;
-              image.src = '/amanpulo-hero.webp';
-            };
-          } else {
+          image.src = imagePath ? new URL(imagePath, 'https://www.aman.com').href : '/amanpulo-hero.webp';
+          image.onerror = () => {
+            image.onerror = null;
             image.src = '/amanpulo-hero.webp';
+          };
+          media.appendChild(image);
+
+          const originalRate = room.nightlyFrom == null ? null : Number(room.nightlyFrom);
+          const hasRate = Number.isFinite(originalRate);
+          if (hasRate) {
+            const badge = document.createElement('span');
+            badge.className = 'aman-api-discount-badge';
+            badge.textContent = '50% OFF';
+            media.appendChild(badge);
           }
 
-          const name = document.createElement('strong');
-          name.textContent = room.name;
+          const body = document.createElement('div');
+          body.className = 'aman-api-room-card__body';
+          const eyebrow = document.createElement('p');
+          eyebrow.className = 'aman-api-room-card__eyebrow';
+          eyebrow.textContent = /villa/i.test(room.name || '') ? 'Private pool villa' : 'Casita';
+          const name = document.createElement('h3');
+          name.textContent = room.name || 'Available room';
+          const description = document.createElement('p');
+          description.className = 'aman-api-room-card__description';
+          description.textContent = room.description || `Accommodation for up to ${room.maxGuests} guests.`;
+          const capacity = document.createElement('p');
+          capacity.className = 'aman-api-room-card__availability';
+          capacity.textContent = `Maximum occupancy: ${room.maxGuests} guests${room.availableUnits != null ? ` · ${room.availableUnits} available` : ''}`;
+          const rate = document.createElement('div');
+          rate.className = 'aman-api-room-card__rate';
 
-          const detail = document.createElement('span');
-          const originalRate = Number(room.nightlyFrom);
-
-          if (room.nightlyFrom == null || !Number.isFinite(originalRate)) {
-            detail.textContent = `Rate on request · up to ${room.maxGuests} guests`;
-          } else {
+          if (hasRate) {
             const discountedRate = originalRate * 0.5;
-            detail.textContent = `From ${room.currency} ${discountedRate.toLocaleString()} per night (was ${originalRate.toLocaleString()} · 50% off) · up to ${room.maxGuests} guests`;
+            const original = document.createElement('s');
+            original.textContent = `${room.currency || ''} ${originalRate.toLocaleString()} / night`;
+            const discounted = document.createElement('strong');
+            discounted.textContent = `${room.currency || ''} ${discountedRate.toLocaleString()} / night`;
+            rate.append(original, discounted);
+          } else {
+            rate.textContent = 'Rate on request · confirmed by the resort';
           }
 
-          button.append(image, name, detail);
-          button.addEventListener('click', () => showGuestHold(modal, {
+          const reserve = document.createElement('button');
+          reserve.type = 'button';
+          reserve.className = 'aman-api-room-card__cta';
+          reserve.textContent = 'Reserve this room';
+          reserve.addEventListener('click', () => showGuestHold(modal, {
             ...room,
-            checkIn: form.checkIn.value,
-            checkOut: form.checkOut.value,
-            guests: Number(form.guests.value)
+            checkIn,
+            checkOut,
+            guests: Number(form.elements.namedItem('guests').value)
           }));
-          results.appendChild(button);
+
+          body.append(eyebrow, name, description, capacity, rate, reserve);
+          card.append(media, body);
+          grid.appendChild(card);
         });
       } catch (error) { results.textContent = error.message || 'Availability is unavailable.'; }
     });
