@@ -2959,12 +2959,17 @@ Philippines</div>
     const results = modal.querySelector('.aman-api-booking-results'); results.replaceChildren();
     const title = document.createElement('h2'); title.textContent = `Guest details — ${room.name}`; results.appendChild(title);
     const form = document.createElement('form');
-    form.innerHTML = '<label>Full name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><div class="aman-api-booking-actions"><button type="submit">Continue to bank transfer</button><button type="button" class="aman-api-close">Close</button></div>';
+    // Use our inline checks instead of the site's global form validator, which can
+    // otherwise append repeated "Required" labels to dynamically-created fields.
+    form.setAttribute('novalidate', 'novalidate');
+    form.innerHTML = '<label>Full name<input name="name" autocomplete="name"></label><label>Email<input name="email" type="email" autocomplete="email"></label><div class="aman-api-booking-actions"><button type="submit">Continue to bank transfer</button><button type="button" class="aman-api-close">Close</button></div>';
     form.querySelector('.aman-api-close').addEventListener('click', () => modal.classList.remove('is-open'));
     results.appendChild(form);
     form.addEventListener('submit', async (event) => {
       event.preventDefault(); const button = form.querySelector('[type="submit"]'); button.disabled = true;
       const guest = { name: form.elements.namedItem('name').value.trim(), email: form.elements.namedItem('email').value.trim() };
+      if (guest.name.length < 2) { statusAfter(form, 'Please enter your full name.', true); button.disabled = false; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guest.email)) { statusAfter(form, 'Please enter a valid email address.', true); button.disabled = false; return; }
       try {
         const response = await api('/api/booking/hold', { method: 'POST', headers: { 'Idempotency-Key': (window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`) }, body: JSON.stringify({ roomTypeId: room.roomTypeId, ratePlanId: room.rates?.[0]?.id || 'flexible', checkIn: room.checkIn, checkOut: room.checkOut, guests: room.guests, guest, paymentMethod: 'manual_bank_transfer' }) });
         const data = await response.json();
