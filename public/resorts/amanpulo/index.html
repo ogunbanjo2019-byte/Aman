@@ -2962,21 +2962,61 @@ Philippines</div>
     return modal;
   }
 
-  function showGuestHold(modal, room) {
+  function showGuestHold(modal, room, savedGuest = {}) {
     const results = modal.querySelector('.aman-api-booking-results'); results.replaceChildren();
     const title = document.createElement('h2'); title.textContent = `Guest details — ${room.name}`; results.appendChild(title);
     const form = document.createElement('form');
     // Use our inline checks instead of the site's global form validator, which can
     // otherwise append repeated "Required" labels to dynamically-created fields.
     form.setAttribute('novalidate', 'novalidate');
-    form.innerHTML = '<label>Full name<input name="name" autocomplete="name"></label><label>Email<input name="email" type="email" autocomplete="email"></label><div class="aman-api-booking-actions"><button type="submit">Continue to bank transfer</button><button type="button" class="aman-api-close">Close</button></div>';
+    form.innerHTML = '<label>Full name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Phone number (optional)<input name="phone" type="tel" autocomplete="tel"></label><div class="aman-api-booking-actions"><button type="submit">Continue to review</button><button type="button" class="aman-api-close">Close</button></div>';
+    form.elements.namedItem('name').value = savedGuest.name || '';
+    form.elements.namedItem('email').value = savedGuest.email || '';
+    form.elements.namedItem('phone').value = savedGuest.phone || '';
     form.querySelector('.aman-api-close').addEventListener('click', () => modal.classList.remove('is-open'));
     results.appendChild(form);
     form.addEventListener('submit', async (event) => {
       event.preventDefault(); const button = form.querySelector('[type="submit"]'); button.disabled = true;
-      const guest = { name: form.elements.namedItem('name').value.trim(), email: form.elements.namedItem('email').value.trim() };
+      const guest = { name: form.elements.namedItem('name').value.trim(), email: form.elements.namedItem('email').value.trim(), phone: form.elements.namedItem('phone').value.trim() };
       if (guest.name.length < 2) { statusAfter(form, 'Please enter your full name.', true); button.disabled = false; return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guest.email)) { statusAfter(form, 'Please enter a valid email address.', true); button.disabled = false; return; }
+      showGuestReview(results, modal, room, guest);
+    });
+  }
+
+  function showGuestReview(results, modal, room, guest) {
+    results.replaceChildren();
+    const title = document.createElement('h2'); title.textContent = 'Review your reservation'; results.appendChild(title);
+    const summary = document.createElement('div'); summary.className = 'aman-api-status';
+    const nights = Math.max(1, Math.round((new Date(`${room.checkOut}T00:00:00`) - new Date(`${room.checkIn}T00:00:00`)) / 86400000));
+    const details = [
+      ['Accommodation', room.name], ['Check-in', room.checkIn], ['Check-out', room.checkOut],
+      ['Length of stay', `${nights} night${nights === 1 ? '' : 's'}`],
+      ['Guests', `${room.guests} guest${room.guests === 1 ? '' : 's'}`],
+      ['Lead guest', guest.name], ['Email', guest.email]
+    ];
+    if (guest.phone) details.push(['Phone', guest.phone]);
+    details.forEach(([label, value]) => { const p = document.createElement('p'); const strong = document.createElement('strong'); strong.textContent = `${label}: `; p.append(strong, document.createTextNode(String(value || ''))); summary.appendChild(p); });
+    const originalRate = room.nightlyFrom == null ? null : Number(room.nightlyFrom);
+    if (Number.isFinite(originalRate)) {
+      const currency = room.currency || '';
+      const price = document.createElement('p');
+      const strong = document.createElement('strong'); strong.textContent = 'Stay estimate (50% offer): ';
+      price.append(strong, document.createTextNode(`${currency} ${(originalRate * 0.5 * nights).toLocaleString()} total (${currency} ${(originalRate * 0.5).toLocaleString()} per night)`));
+      summary.appendChild(price);
+      const note = document.createElement('p'); note.textContent = `Original rate: ${currency} ${originalRate.toLocaleString()} per night. Final pricing is subject to resort verification.`; summary.appendChild(note);
+    } else {
+      const note = document.createElement('p'); note.textContent = 'Rate on request; the resort will confirm the final price.'; summary.appendChild(note);
+    }
+    results.appendChild(summary);
+    const actions = document.createElement('div'); actions.className = 'aman-api-booking-actions';
+    const back = document.createElement('button'); back.type = 'button'; back.textContent = 'Back to guest details'; back.addEventListener('click', () => showGuestHold(modal, room, guest));
+    const confirm = document.createElement('button'); confirm.type = 'button'; confirm.textContent = 'Confirm reservation request';
+    const close = document.createElement('button'); close.type = 'button'; close.className = 'aman-api-close'; close.textContent = 'Close'; close.addEventListener('click', () => modalClose(results));
+    const status = document.createElement('div'); status.className = 'aman-api-status'; status.setAttribute('role', 'status');
+    actions.append(back, confirm, close); results.append(actions, status);
+    confirm.addEventListener('click', async () => {
+      confirm.disabled = true; status.textContent = 'Submitting your reservation request…';
       try {
         const response = await api('/api/booking/hold', { method: 'POST', headers: { 'Idempotency-Key': (window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`) }, body: JSON.stringify({ roomTypeId: room.roomTypeId, ratePlanId: room.rates?.[0]?.id || 'flexible', checkIn: room.checkIn, checkOut: room.checkOut, guests: room.guests, guest, paymentMethod: 'manual_bank_transfer' }) });
         const data = await response.json();
@@ -2985,7 +3025,7 @@ Philippines</div>
           throw new Error(errors || data.error || 'Unable to request reservation');
         }
         showPaymentChoice(results, room, guest, data.reservationId);
-      } catch (error) { statusAfter(form, error.message || 'Unable to request reservation.', true); button.disabled = false; }
+      } catch (error) { status.textContent = error.message || 'Unable to request reservation.'; confirm.disabled = false; }
     });
   }
 
