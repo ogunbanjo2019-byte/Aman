@@ -2668,6 +2668,7 @@ Philippines</div>
     .aman-api-booking-actions button{padding:11px 16px;border:1px solid #161616;background:#161616;color:#fff;cursor:pointer}
     .aman-api-booking-actions .aman-api-close{background:transparent;color:#161616}
     .aman-api-room{display:block;width:100%;margin:12px 0;padding:14px;text-align:left;border:1px solid #777;background:#fff;color:#161616;cursor:pointer}
+    .aman-api-room img{display:block;width:100%;height:220px;object-fit:cover;margin:0 0 12px;background:#eee}
     .aman-api-room strong{display:block;margin-bottom:4px;font-size:15px}
     .aman-api-room span{font-size:12px}
   `;
@@ -2754,6 +2755,20 @@ Philippines</div>
           button.type = 'button';
           button.className = 'aman-api-room';
 
+          const image = document.createElement('img');
+          image.alt = room.name || 'Amanpulo accommodation';
+          image.loading = 'lazy';
+          const imagePath = room.images?.[0];
+          if (imagePath) {
+            image.src = new URL(imagePath, 'https://www.aman.com').href;
+            image.onerror = () => {
+              image.onerror = null;
+              image.src = '/amanpulo-hero.webp';
+            };
+          } else {
+            image.src = '/amanpulo-hero.webp';
+          }
+
           const name = document.createElement('strong');
           name.textContent = room.name;
 
@@ -2767,7 +2782,7 @@ Philippines</div>
             detail.textContent = `From ${room.currency} ${discountedRate.toLocaleString()} per night (was ${originalRate.toLocaleString()} · 50% off) · up to ${room.maxGuests} guests`;
           }
 
-          button.append(name, detail);
+          button.append(image, name, detail);
           button.addEventListener('click', () => showGuestHold(modal, {
             ...room,
             checkIn: form.checkIn.value,
@@ -2784,12 +2799,12 @@ Philippines</div>
   function showGuestHold(modal, room) {
     const results = modal.querySelector('.aman-api-booking-results'); results.replaceChildren();
     const title = document.createElement('p'); title.textContent = `Request ${room.name}`; results.appendChild(title);
-    const form = document.createElement('form'); form.innerHTML = '<label>Full name<input name="name" required></label><label>Email<input name="email" type="email" required></label><div class="aman-api-booking-actions"><button type="submit">Request reservation</button></div>';
+    const form = document.createElement('form'); form.innerHTML = '<label>Full name<input name="name" required></label><label>Email<input name="email" type="email" required></label><label><input name="policyAccepted" type="checkbox" required> I agree to the resort terms and cancellation policy.</label><div class="aman-api-booking-actions"><button type="submit">Request reservation</button></div>';
     results.appendChild(form);
     form.addEventListener('submit', async (event) => {
       event.preventDefault(); const button = form.querySelector('button'); button.disabled = true;
       try {
-        const response = await api('/api/booking/hold', { method: 'POST', body: JSON.stringify({ roomTypeId: room.roomTypeId, ratePlanId: 'flexible', checkIn: room.checkIn, checkOut: room.checkOut, guests: room.guests, guest: { name: form.elements.namedItem('name').value.trim(), email: form.elements.namedItem('email').value.trim() } }) });
+        const response = await api('/api/booking/hold', { method: 'POST', body: JSON.stringify({ roomTypeId: room.roomTypeId, ratePlanId: 'flexible', checkIn: room.checkIn, checkOut: room.checkOut, guests: room.guests, guest: { name: form.elements.namedItem('name').value.trim(), email: form.elements.namedItem('email').value.trim() }, policyAccepted: form.elements.namedItem('policyAccepted').checked }) });
         const data = await response.json(); if (!response.ok) throw new Error(data.error || 'Unable to request reservation');
         results.textContent = 'Your reservation request has been recorded. Our team will confirm the stay after provider verification.';
       } catch (error) { results.textContent = error.message || 'Unable to request reservation.'; button.disabled = false; }
