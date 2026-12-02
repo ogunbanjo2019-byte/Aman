@@ -2849,10 +2849,9 @@ Philippines</div>
     target.classList.add('aman-api-availability-loading');
     target.setAttribute('role', 'status');
     target.setAttribute('aria-live', 'polite');
-    const label = document.createElement('span'); label.textContent = message;
     const track = document.createElement('div'); track.className = 'aman-api-loading-track'; track.setAttribute('aria-hidden', 'true');
     const bar = document.createElement('div'); bar.className = 'aman-api-loading-bar'; track.appendChild(bar);
-    target.append(label, track);
+    target.appendChild(track);
   }
 
   function waitForAvailabilityWindow(startedAt) {
@@ -2943,7 +2942,7 @@ Philippines</div>
       const submitButton = form.querySelector('[type="submit"]');
       submitButton.disabled = true;
       const availabilityStartedAt = Date.now();
-      showAvailabilityLoading(results, 'Checking availability… Please allow up to 30 seconds for the resort inventory check.');
+      showAvailabilityLoading(results);
       const query = new URLSearchParams({ checkIn, checkOut, guests: String(guests) });
       try {
         const response = await api(`/api/booking/availability?${query}`); const data = await response.json();
@@ -3095,7 +3094,7 @@ Philippines</div>
     check.addEventListener('click', async () => {
       check.disabled = true;
       const availabilityStartedAt = Date.now();
-      showAvailabilityLoading(status, 'Checking the resort inventory… Please allow up to 30 seconds.');
+      showAvailabilityLoading(status);
       try {
         const query = new URLSearchParams({ checkIn: room.checkIn, checkOut: room.checkOut, guests: String(room.guests) });
         const response = await api(`/api/booking/availability?${query}`); const data = await response.json();
