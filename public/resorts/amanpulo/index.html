@@ -2765,9 +2765,9 @@ Philippines</div>
     .aman-api-booking-actions .aman-api-close{border:1px solid #dfddd7;background:#fff;color:#102632}
     .aman-api-results-summary{margin:4px 0 20px;color:#777d79;font-size:11px}
     .aman-api-availability-loading{margin:16px 0;padding:14px 16px;border:1px solid #e9e5de;background:#fff;color:#263437;font-size:12px;line-height:1.6}
-    .aman-api-loading-track{height:3px;margin-top:12px;overflow:hidden;background:#e9e5de}
-    .aman-api-loading-bar{width:100%;height:100%;background:#145360;transform:scaleX(0);transform-origin:left;animation:aman-api-availability-progress 30s linear forwards}
-    @keyframes aman-api-availability-progress{to{transform:scaleX(1)}}
+    .aman-api-loading-indicator{display:flex;justify-content:center;align-items:center;min-height:32px}
+    .aman-api-loading-spinner{width:22px;height:22px;border:2px solid #e9e5de;border-top-color:#145360;border-radius:50%;animation:aman-api-loading-spin .8s linear infinite}
+    @keyframes aman-api-loading-spin{to{transform:rotate(360deg)}}
     .aman-api-results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
     .aman-api-room-card{display:grid;grid-template-columns:minmax(105px,38%) 1fr;gap:14px;align-items:center;min-height:190px;padding:13px;background:#fff;border:1px solid #ece8e0}
     .aman-api-room-card__media{position:relative;min-width:0}
@@ -2844,18 +2844,18 @@ Philippines</div>
     return node;
   }
 
-  function showAvailabilityLoading(target, message) {
+  function showAvailabilityLoading(target) {
     target.replaceChildren();
     target.classList.add('aman-api-availability-loading');
     target.setAttribute('role', 'status');
     target.setAttribute('aria-live', 'polite');
-    const track = document.createElement('div'); track.className = 'aman-api-loading-track'; track.setAttribute('aria-hidden', 'true');
-    const bar = document.createElement('div'); bar.className = 'aman-api-loading-bar'; track.appendChild(bar);
-    target.appendChild(track);
+    const indicator = document.createElement('div'); indicator.className = 'aman-api-loading-indicator'; indicator.setAttribute('aria-hidden', 'true');
+    const spinner = document.createElement('div'); spinner.className = 'aman-api-loading-spinner'; indicator.appendChild(spinner);
+    target.appendChild(indicator);
   }
 
   function waitForAvailabilityWindow(startedAt) {
-    const remaining = Math.max(0, 30000 - (Date.now() - startedAt));
+    const remaining = Math.max(0, 20000 - (Date.now() - startedAt));
     return remaining ? new Promise((resolve) => window.setTimeout(resolve, remaining)) : Promise.resolve();
   }
 
@@ -2941,7 +2941,6 @@ Philippines</div>
       }
       const submitButton = form.querySelector('[type="submit"]');
       submitButton.disabled = true;
-      const availabilityStartedAt = Date.now();
       showAvailabilityLoading(results);
       const query = new URLSearchParams({ checkIn, checkOut, guests: String(guests) });
       try {
@@ -2952,7 +2951,6 @@ Philippines</div>
           const details = [...fieldMessages, ...formMessages].join(' ');
           throw new Error(details || data.error || 'Availability is unavailable');
         }
-        await waitForAvailabilityWindow(availabilityStartedAt);
         results.replaceChildren();
         const catalogRooms = Array.isArray(data.rooms) ? data.rooms : [];
         // Prefer rooms whose listed occupancy exactly matches the party size. If the catalog
