@@ -2854,11 +2854,6 @@ Philippines</div>
     target.appendChild(indicator);
   }
 
-  function waitForAvailabilityWindow(startedAt) {
-    const remaining = Math.max(0, 20000 - (Date.now() - startedAt));
-    return remaining ? new Promise((resolve) => window.setTimeout(resolve, remaining)) : Promise.resolve();
-  }
-
   function field(form, names) {
     for (const name of names) { const el = form.elements.namedItem(name); if (el) return el.value?.trim() || ''; }
     return '';
@@ -3091,7 +3086,6 @@ Philippines</div>
     });
     check.addEventListener('click', async () => {
       check.disabled = true;
-      const availabilityStartedAt = Date.now();
       showAvailabilityLoading(status);
       try {
         const query = new URLSearchParams({ checkIn: room.checkIn, checkOut: room.checkOut, guests: String(room.guests) });
@@ -3102,7 +3096,6 @@ Philippines</div>
         }
         const available = (Array.isArray(data.rooms) ? data.rooms : []).some((item) => item.roomTypeId === room.roomTypeId && Number(item.availableUnits ?? 1) > 0);
         if (!available) throw new Error(`${room.name} is no longer listed as available for these dates. Please change your dates or select another room.`);
-        await waitForAvailabilityWindow(availabilityStartedAt);
         status.classList.remove('aman-api-availability-loading');
         status.textContent = 'Your selected dates are currently available for booking. Please enter your guest details to continue.';
         showGuestHold(modal, room);
