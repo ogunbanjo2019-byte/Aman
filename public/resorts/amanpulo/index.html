@@ -2765,8 +2765,12 @@ Philippines</div>
     .aman-api-booking-actions .aman-api-close{border:1px solid #dfddd7;background:#fff;color:#102632}
     .aman-api-results-summary{margin:4px 0 20px;color:#777d79;font-size:11px}
     .aman-api-availability-loading{margin:16px 0;padding:14px 16px;border:1px solid #e9e5de;background:#fff;color:#263437;font-size:12px;line-height:1.6}
-    .aman-api-loading-indicator{display:flex;justify-content:center;align-items:center;min-height:32px}
+    .aman-api-loading-indicator{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;min-height:52px}
     .aman-api-loading-spinner{width:22px;height:22px;border:2px solid #e9e5de;border-top-color:#145360;border-radius:50%;animation:aman-api-loading-spin .8s linear infinite}
+    .aman-api-loading-message{color:#777d79;font-size:11px;line-height:1.4}
+    .aman-api-review-benefits{margin:18px 0;padding:16px 18px;border:1px solid #e9e5de;background:#fff}
+    .aman-api-review-benefits h4{margin:0 0 9px;color:#263437;font-size:13px;font-weight:600}
+    .aman-api-review-benefits ul{margin:0;padding-left:20px;color:#646b68;font-size:11px;line-height:1.75}
     @keyframes aman-api-loading-spin{to{transform:rotate(360deg)}}
     .aman-api-results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
     .aman-api-room-card{display:grid;grid-template-columns:minmax(105px,38%) 1fr;gap:14px;align-items:center;min-height:190px;padding:13px;background:#fff;border:1px solid #ece8e0}
@@ -2851,6 +2855,7 @@ Philippines</div>
     target.setAttribute('aria-live', 'polite');
     const indicator = document.createElement('div'); indicator.className = 'aman-api-loading-indicator'; indicator.setAttribute('aria-hidden', 'true');
     const spinner = document.createElement('div'); spinner.className = 'aman-api-loading-spinner'; indicator.appendChild(spinner);
+    const message = document.createElement('span'); message.className = 'aman-api-loading-message'; message.textContent = 'Checking availability…'; indicator.appendChild(message);
     target.appendChild(indicator);
   }
 
@@ -3160,12 +3165,16 @@ Philippines</div>
       const valueNode = document.createElement('strong'); valueNode.textContent = String(value || '');
       row.append(name, valueNode); summary.appendChild(row);
     });
-    const note = document.createElement('p'); note.className = 'aman-api-review-note'; note.textContent = 'Estimated pricing and availability are subject to resort verification. Your request is not confirmed until the resort contacts you.';
+    const benefits = document.createElement('section'); benefits.className = 'aman-api-review-benefits';
+    const benefitsTitle = document.createElement('h4'); benefitsTitle.textContent = 'Your booking includes the following benefits:';
+    const benefitsList = document.createElement('ul');
+    ['Daily breakfast, lunch, and dinner', 'Round-trip charter flights', 'Access to the beach and resort facilities', 'Stable Wi-Fi connection', 'Welcome drinks upon arrival', 'Complimentary drinking water'].forEach((benefit) => { const item = document.createElement('li'); item.textContent = benefit; benefitsList.appendChild(item); });
+    benefits.append(benefitsTitle, benefitsList);
     const actions = document.createElement('div'); actions.className = 'aman-api-booking-actions';
     const back = document.createElement('button'); back.type = 'button'; back.className = 'aman-api-secondary'; back.textContent = 'Edit details'; back.addEventListener('click', () => showGuestHold(modal, room, guest));
     const confirm = document.createElement('button'); confirm.type = 'button'; confirm.textContent = 'Confirm reservation';
     const status = document.createElement('div'); status.className = 'aman-api-status'; status.setAttribute('role', 'status');
-    actions.append(back, confirm); panel.append(eyebrow, title, intro, summary, note, actions, status); results.appendChild(panel);
+    actions.append(back, confirm); panel.append(eyebrow, title, intro, summary, benefits, actions, status); results.appendChild(panel);
     confirm.addEventListener('click', async () => {
       confirm.disabled = true; status.textContent = 'Submitting your reservation request…';
       try {
