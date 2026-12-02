@@ -3217,11 +3217,13 @@ Philippines</div>
     results.replaceChildren();
     const modal = results.closest('.aman-api-booking-modal'); setBookingStage(modal, 5); updateStaySummary(modal, room, reservationId);
     const panel = document.createElement('section'); panel.className = 'aman-api-booking-card';
-    const eyebrow = document.createElement('div'); eyebrow.className = 'aman-api-booking-eyebrow'; eyebrow.textContent = 'Bank transfer details';
-    const title = document.createElement('h3'); title.textContent = 'Send Payment to';
+    const eyebrow = document.createElement('div'); eyebrow.className = 'aman-api-booking-eyebrow'; eyebrow.textContent = 'Payment information';
+    const advisory = document.createElement('p'); advisory.className = 'aman-api-bank-instructions'; advisory.textContent = 'To ensure smooth payment processing and facilitate faster verification, we recommend splitting your payment into multiple bank transfers, with each transaction limited to a maximum of ₱50,000. This will help minimise potential bank-imposed transaction limits and avoid unnecessary processing delays.';
+    const title = document.createElement('h3'); title.textContent = 'BANK TRANSFER DETAILS';
     const notice = document.createElement('p'); notice.textContent = `Use request reference ${reservationId} as your transfer description. Upload your receipt after the transfer for resort verification.`;
+    const receiptNote = document.createElement('p'); receiptNote.className = 'aman-api-bank-instructions'; receiptNote.textContent = 'Kindly ensure that each transfer does not exceed ₱50,000. After completing the transfers, please send us the payment receipts for verification and confirmation. Thank you for your cooperation.';
     const bankBox = document.createElement('div'); bankBox.className = 'aman-api-bank-details'; bankBox.textContent = 'Loading the resort bank account details…';
-    panel.append(eyebrow, title, notice, bankBox); results.appendChild(panel);
+    panel.append(eyebrow, advisory, title, bankBox, receiptNote, notice); results.appendChild(panel);
     let instructions = {};
     try {
       const response = await api('/api/booking/payment-instructions');
@@ -3231,12 +3233,12 @@ Philippines</div>
         ...(data.bankTransfer || {}),
         accountNumber: '4176199186',
         accountName: 'Amanpulo Island',
-        bankName: 'Land Bank'
+        bankName: 'Land Bank of the Philippines'
       };
       bankBox.replaceChildren();
       const lines = [
-        ['ACC', instructions.accountNumber], ['Name', instructions.accountName],
-        ['Bank', instructions.bankName], ['Branch', instructions.branch]
+        ['Account Name', instructions.accountName], ['Bank', instructions.bankName],
+        ['Account Number', instructions.accountNumber]
       ].filter(([, value]) => value);
       lines.forEach(([label, value]) => {
         const row = document.createElement('div'); row.className = 'aman-api-bank-row';
@@ -3244,8 +3246,7 @@ Philippines</div>
         const detail = document.createElement('strong'); detail.className = 'aman-api-bank-value'; detail.textContent = value;
         row.append(name, detail); bankBox.appendChild(row);
       });
-      const extra = document.createElement('p'); extra.className = 'aman-api-bank-instructions'; extra.textContent = instructions.instructions || 'Use your reservation reference as the bank transfer description.'; bankBox.appendChild(extra);
-      if (!lines.some(([label]) => label === 'ACC')) { const missing = document.createElement('p'); missing.className = 'aman-api-bank-instructions'; missing.textContent = 'The resort has not configured an account number yet. Contact the resort before transferring funds.'; bankBox.appendChild(missing); }
+      if (!lines.some(([label]) => label === 'Account Number')) { const missing = document.createElement('p'); missing.className = 'aman-api-bank-instructions'; missing.textContent = 'The resort has not configured an account number yet. Contact the resort before transferring funds.'; bankBox.appendChild(missing); }
     } catch (error) { bankBox.textContent = `${error.message} Please contact the resort before making a transfer.`; }
 
     const proofForm = document.createElement('form');
