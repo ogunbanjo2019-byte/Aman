@@ -3048,6 +3048,9 @@ Philippines</div>
             const discounted = document.createElement('strong');
             discounted.textContent = `${room.currency || ''} ${discountedRate.toLocaleString()} / night`;
             rate.append(original, discounted);
+            const extraPerson = document.createElement('small');
+            extraPerson.textContent = `Extra person: ${room.currency || 'PHP'} ${(room.extraPersonNightly || 16500).toLocaleString()} / night`;
+            rate.appendChild(extraPerson);
           } else {
             rate.textContent = 'Rate on request · confirmed by the resort';
           }
@@ -3168,7 +3171,7 @@ Philippines</div>
     const benefits = document.createElement('section'); benefits.className = 'aman-api-review-benefits';
     const benefitsTitle = document.createElement('h4'); benefitsTitle.textContent = 'Your booking includes the following benefits:';
     const benefitsList = document.createElement('ul');
-    ['Daily breakfast, lunch, and dinner', 'Round-trip charter flights', 'Access to the beach and resort facilities', 'Stable Wi-Fi connection', 'Welcome drinks upon arrival', 'Complimentary drinking water'].forEach((benefit) => { const item = document.createElement('li'); item.textContent = benefit; benefitsList.appendChild(item); });
+    ['Daily breakfast, lunch & dinner', 'Roundtrip charter flights', 'Wi-Fi', 'Welcome drinks upon arrival', 'Access to infinity pool & beach loungers', 'Complimentary coffee, tea & drinking water'].forEach((benefit) => { const item = document.createElement('li'); item.textContent = benefit; benefitsList.appendChild(item); });
     benefits.append(benefitsTitle, benefitsList);
     const actions = document.createElement('div'); actions.className = 'aman-api-booking-actions';
     const back = document.createElement('button'); back.type = 'button'; back.className = 'aman-api-secondary'; back.textContent = 'Edit details'; back.addEventListener('click', () => showGuestHold(modal, room, guest));
