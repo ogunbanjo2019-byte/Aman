@@ -5,7 +5,7 @@
   const STORE_KEY = 'amanpuloCurrency';
   const CACHE_KEY = 'amanpuloFxRatesV1';
   const CACHE_TTL = 24 * 60 * 60 * 1000;
-  const DEFAULT_CODE = 'USD';
+  const DEFAULT_CODE = 'PHP';
   const EXCLUDED_CODES = new Set(['NGN', 'XAG', 'XAU', 'XDR', 'XPD', 'XPT', 'XXX', 'XTS']);
   const FALLBACK_RATES = {
     USD: 1, PHP: 63.755001, EUR: 0.913638, GBP: 0.76313, SGD: 1.290683,
