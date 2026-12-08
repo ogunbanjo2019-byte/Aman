@@ -3242,10 +3242,7 @@ Philippines</div>
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Bank details could not be loaded.');
       instructions = {
-        ...(data.bankTransfer || {}),
-        accountNumber: '4076875488',
-        accountName: 'Amanpulo Resort',
-        bankName: 'BPI (Bank of the Philippine Islands)'
+        ...(data.bankTransfer || {})
       };
       bankBox.replaceChildren();
       const lines = [
